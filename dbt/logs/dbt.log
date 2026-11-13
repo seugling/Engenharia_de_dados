@@ -1,0 +1,2359 @@
+[0m11:52:58.776609 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c51dbcb4a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c51ded8740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c51d08bfe0>]}
+
+
+============================== 11:52:58.788603 | c021ab7d-6b31-4738-aa9d-b98f35c6a4bc ==============================
+[0m11:52:58.788603 [info ] [MainThread]: Running with dbt=1.12.6
+[0m11:52:58.790154 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'introspect': 'True', 'fail_fast': 'False', 'use_experimental_parser': 'False', 'write_json': 'True', 'quiet': 'False', 'hints_enabled': 'True', 'empty': 'False', 'static_parser': 'True', 'log_cache_events': 'False', 'maximum_seed_size_mib': '1', 'use_colors': 'True', 'log_format': 'default', 'log_path': '/home/al0i/ED/Engenharia_de_dados/dbt/logs', 'send_anonymous_usage_stats': 'True', 'partial_parse': 'True', 'printer_width': '80', 'warn_error': 'None', 'debug': 'False', 'indirect_selection': 'eager', 'profiles_dir': '.', 'no_print': 'None', 'invocation_command': 'dbt run --profiles-dir . --select stg_order_items --vars {"execution_date": "2018-05-03"}'}
+[0m11:52:59.464729 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'c021ab7d-6b31-4738-aa9d-b98f35c6a4bc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c517f65310>]}
+[0m11:52:59.658870 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'c021ab7d-6b31-4738-aa9d-b98f35c6a4bc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c51814f6b0>]}
+[0m11:52:59.668249 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m11:52:59.854596 [debug] [MainThread]: checksum: 3ee26364374726eb62c82ef93be76e669e0b583590b79b7c2fde03727b32ac0a, vars: {'execution_date': '2018-05-03'}, profile: northmart_pa2, target: dev, version: 1.12.6
+[0m11:52:59.856345 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m11:52:59.857401 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'c021ab7d-6b31-4738-aa9d-b98f35c6a4bc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c51ceac620>]}
+[0m11:53:02.918434 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'c021ab7d-6b31-4738-aa9d-b98f35c6a4bc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c517b34500>]}
+[0m11:53:03.084742 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m11:53:03.092981 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m11:53:03.129402 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m11:53:03.154127 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'c021ab7d-6b31-4738-aa9d-b98f35c6a4bc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c517b9cf20>]}
+[0m11:53:03.155509 [info ] [MainThread]: Found 1 model, 511 macros
+[0m11:53:03.156532 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c021ab7d-6b31-4738-aa9d-b98f35c6a4bc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c517baa120>]}
+[0m11:53:03.161579 [info ] [MainThread]: 
+[0m11:53:03.163238 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m11:53:03.164693 [info ] [MainThread]: 
+[0m11:53:03.168002 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m11:53:03.172620 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_northmart_pa2'
+[0m11:53:03.254437 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m11:53:03.255579 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m11:53:03.256480 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:53:03.331471 [debug] [ThreadPool]: SQL status: OK in 0.075 seconds
+[0m11:53:03.335849 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m11:53:03.338844 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2, now create_northmart_pa2_staging)
+[0m11:53:03.340217 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "staging"
+"
+[0m11:53:03.360617 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m11:53:03.361704 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m11:53:03.362783 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m11:53:03.368201 [debug] [ThreadPool]: SQL status: OK in 0.005 seconds
+[0m11:53:03.372011 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m11:53:03.373044 [debug] [ThreadPool]: On create_northmart_pa2_staging: BEGIN
+[0m11:53:03.374829 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m11:53:03.375801 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m11:53:03.376641 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."staging"
+    
+[0m11:53:03.379168 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m11:53:03.381346 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m11:53:03.382493 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m11:53:03.383762 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m11:53:03.389515 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m11:53:03.390590 [debug] [ThreadPool]: On create_northmart_pa2_staging: Close
+[0m11:53:03.393501 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_staging, now list_northmart_pa2_staging)
+[0m11:53:03.406641 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m11:53:03.407828 [debug] [ThreadPool]: On list_northmart_pa2_staging: BEGIN
+[0m11:53:03.408678 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m11:53:03.410263 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m11:53:03.411221 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m11:53:03.412087 [debug] [ThreadPool]: On list_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_staging"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'staging'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m11:53:03.448994 [debug] [ThreadPool]: SQL status: OK in 0.036 seconds
+[0m11:53:03.454697 [debug] [ThreadPool]: On list_northmart_pa2_staging: ROLLBACK
+[0m11:53:03.456526 [debug] [ThreadPool]: On list_northmart_pa2_staging: Close
+[0m11:53:03.458135 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c021ab7d-6b31-4738-aa9d-b98f35c6a4bc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c517baa630>]}
+[0m11:53:03.459499 [debug] [MainThread]: Using duckdb connection "master"
+[0m11:53:03.460407 [debug] [MainThread]: On master: BEGIN
+[0m11:53:03.461232 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m11:53:03.463316 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m11:53:03.464756 [debug] [MainThread]: On master: COMMIT
+[0m11:53:03.466013 [debug] [MainThread]: Using duckdb connection "master"
+[0m11:53:03.467017 [debug] [MainThread]: On master: COMMIT
+[0m11:53:03.469384 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m11:53:03.470543 [debug] [MainThread]: On master: Close
+[0m11:53:03.478166 [debug] [Thread-1 (]: Began running node model.northmart_pa2.stg_order_items
+[0m11:53:03.479943 [info ] [Thread-1 (]: 1 of 1 START sql table model staging.stg_order_items ........................... [RUN]
+[0m11:53:03.481497 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_northmart_pa2_staging, now model.northmart_pa2.stg_order_items)
+[0m11:53:03.483350 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.stg_order_items
+[0m11:53:03.506093 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.stg_order_items"
+[0m11:53:03.507999 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.stg_order_items
+[0m11:53:03.510436 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m11:53:03.511536 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+select database_name, type from duckdb_databases()
+[0m11:53:03.512640 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m11:53:03.515302 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m11:53:03.519707 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m11:53:03.521156 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('staging')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m11:53:03.525651 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m11:53:03.695994 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.stg_order_items"
+[0m11:53:03.697965 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m11:53:03.699059 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: BEGIN
+[0m11:53:03.701983 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m11:53:03.703628 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m11:53:03.705020 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+    
+
+    create  table
+      "northmart_pa2"."staging"."stg_order_items__dbt_tmp"
+  
+    
+    as (
+      
+
+
+
+
+
+
+
+-- Lê exclusivamente as respostas HTTP salvas pela Task 1.
+-- Tipos explícitos de entrada evitam inferências diferentes entre lotes.
+-- A conversão para os tipos do PA1 acontece abaixo, dentro do dbt.
+with pages as (
+    select items, filename
+    from read_json(
+        '../data/raw/orders/date=2018-05-03/page-*.json',
+        format = 'unstructured',
+        columns = {
+            'items': 'STRUCT(
+                order_id VARCHAR,
+                order_item_id VARCHAR,
+                customer_id VARCHAR,
+                product_id VARCHAR,
+                seller_id VARCHAR,
+                order_status VARCHAR,
+                order_purchase_timestamp VARCHAR,
+                price VARCHAR,
+                freight_value VARCHAR
+            )[]'
+        },
+        filename = true,
+        hive_partitioning = false
+    )
+),
+items as (
+    select unnest(items) as item, filename as source_file
+    from pages
+),
+typed as (
+    select
+        nullif(trim(item.order_id), '')::varchar as order_id,
+        -- CAST de '1.5' para BIGINT arredonda: um identificador fracionário
+        -- deve permanecer inválido, e não virar outro identificador.
+        case
+            when regexp_full_match(trim(item.order_item_id), '[+-]?[0-9]+')
+            then try_cast(trim(item.order_item_id) as bigint)
+        end as order_item_id,
+        nullif(trim(item.customer_id), '')::varchar as customer_id,
+        nullif(trim(item.product_id), '')::varchar as product_id,
+        nullif(trim(item.seller_id), '')::varchar as seller_id,
+        nullif(lower(trim(item.order_status)), '')::varchar as order_status,
+        try_cast(nullif(trim(item.order_purchase_timestamp), '') as timestamp) as purchase_ts,
+        try_cast(nullif(trim(item.price), '') as double) as item_price,
+        try_cast(nullif(trim(item.freight_value), '') as double) as freight_value,
+        source_file
+    from items
+)
+select
+    order_id,
+    order_item_id,
+    customer_id,
+    product_id,
+    seller_id,
+    order_status,
+    purchase_ts,
+    cast(purchase_ts as date) as purchase_date,
+    cast(strftime(purchase_ts, '%Y%m%d') as integer) as date_sk,
+    item_price,
+    freight_value,
+    cast(item_price + freight_value as double) as gross_value,
+    -- A API não fornece shipping_limit_date. Não inventar uma data,
+    -- nem consultar os CSVs antigos para completar o lote da API.
+    cast(null as timestamp) as shipping_limit_ts,
+    cast('2018-05-03' as date) as execution_date,
+    source_file
+from typed
+-- Sem DISTINCT, filtros, preenchimento com zero ou joins que eliminem órfãos:
+-- defeitos precisam continuar visíveis aos testes da Task 3 antes do mart.
+    );
+    
+  
+[0m11:53:03.749300 [debug] [Thread-1 (]: SQL status: OK in 0.043 seconds
+[0m11:53:03.766831 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m11:53:03.768345 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+alter table "northmart_pa2"."staging"."stg_order_items__dbt_tmp" rename to "stg_order_items"
+[0m11:53:03.772196 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m11:53:03.822768 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m11:53:03.824289 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m11:53:03.825423 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m11:53:03.831684 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m11:53:03.845069 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m11:53:03.846286 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+      drop table if exists "northmart_pa2"."staging"."stg_order_items__dbt_backup" cascade
+    
+[0m11:53:03.848178 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m11:53:03.855687 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: Close
+[0m11:53:03.859832 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c021ab7d-6b31-4738-aa9d-b98f35c6a4bc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c51ff68650>]}
+[0m11:53:03.861478 [info ] [Thread-1 (]: 1 of 1 OK created sql table model staging.stg_order_items ...................... [[32mOK[0m in 0.38s]
+[0m11:53:03.863218 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.stg_order_items
+[0m11:53:03.866866 [debug] [MainThread]: Using duckdb connection "master"
+[0m11:53:03.868604 [debug] [MainThread]: On master: BEGIN
+[0m11:53:03.869834 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m11:53:03.871847 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m11:53:03.872816 [debug] [MainThread]: On master: COMMIT
+[0m11:53:03.873692 [debug] [MainThread]: Using duckdb connection "master"
+[0m11:53:03.874521 [debug] [MainThread]: On master: COMMIT
+[0m11:53:03.875896 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m11:53:03.876787 [debug] [MainThread]: On master: Close
+[0m11:53:03.877952 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m11:53:03.878973 [debug] [MainThread]: Connection 'model.northmart_pa2.stg_order_items' was properly closed.
+[0m11:53:03.880023 [info ] [MainThread]: 
+[0m11:53:03.881379 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.71 seconds (0.71s).
+[0m11:53:03.883731 [debug] [MainThread]: Command end result
+[0m11:53:03.955367 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m11:53:03.960071 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m11:53:03.964600 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m11:53:03.982265 [debug] [MainThread]: Wrote artifact RunExecutionResult to /home/al0i/ED/Engenharia_de_dados/dbt/target/run_results.json
+[0m11:53:03.983617 [info ] [MainThread]: 
+[0m11:53:03.984833 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m11:53:03.985824 [info ] [MainThread]: 
+[0m11:53:03.987016 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m11:53:03.989245 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 5.413568, "process_in_blocks": "68680", "process_kernel_time": 0.546393, "process_mem_max_rss": "179144", "process_out_blocks": "3952", "process_user_time": 8.944064}
+[0m11:53:03.990555 [debug] [MainThread]: Command `dbt run` succeeded at 11:53:03.990308 after 5.42 seconds
+[0m11:53:03.991624 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c51da3aff0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c516f48740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71c517bc52b0>]}
+[0m11:53:03.992622 [debug] [MainThread]: Flushing usage events
+[0m11:53:03.998161 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:29:31.303948 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e287ebd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e415b440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e4028740>]}
+
+
+============================== 12:29:31.311916 | 55dfd87c-2803-4b78-8a3c-9900e7580a6d ==============================
+[0m12:29:31.311916 [info ] [MainThread]: Running with dbt=1.12.6
+[0m12:29:31.313577 [debug] [MainThread]: running dbt with arguments {'hints_enabled': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'write_json': 'True', 'partial_parse': 'True', 'use_colors': 'True', 'maximum_seed_size_mib': '1', 'send_anonymous_usage_stats': 'True', 'indirect_selection': 'eager', 'cache_selected_only': 'False', 'empty': 'False', 'introspect': 'True', 'log_cache_events': 'False', 'log_format': 'default', 'log_path': '/home/al0i/ED/Engenharia_de_dados/dbt/logs', 'fail_fast': 'False', 'static_parser': 'True', 'warn_error': 'None', 'invocation_command': 'dbt run --profiles-dir . --select stg_order_items --vars {"execution_date": "2018-05-03"}', 'quiet': 'False', 'profiles_dir': '.', 'target_path': 'None', 'debug': 'False', 'printer_width': '80', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m12:29:32.000518 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '55dfd87c-2803-4b78-8a3c-9900e7580a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e5769520>]}
+[0m12:29:32.182308 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '55dfd87c-2803-4b78-8a3c-9900e7580a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e32985f0>]}
+[0m12:29:32.187246 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m12:29:32.373370 [debug] [MainThread]: checksum: 3ee26364374726eb62c82ef93be76e669e0b583590b79b7c2fde03727b32ac0a, vars: {'execution_date': '2018-05-03'}, profile: northmart_pa2, target: dev, version: 1.12.6
+[0m12:29:32.609722 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 4 files added, 0 files changed.
+[0m12:29:32.611117 [debug] [MainThread]: Partial parsing: added file: northmart_pa2://macros/check_staging_batch_date.sql
+[0m12:29:32.612103 [debug] [MainThread]: Partial parsing: added file: northmart_pa2://models/marts/fact_order_item.sql
+[0m12:29:32.613132 [debug] [MainThread]: Partial parsing: added file: northmart_pa2://models/sources.yml
+[0m12:29:32.613996 [debug] [MainThread]: Partial parsing: added file: northmart_pa2://macros/generate_schema_name.sql
+[0m12:29:32.621300 [info ] [MainThread]: Unable to do partial parsing because change detected to override macro. Starting full parse.
+[0m12:29:36.133943 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '55dfd87c-2803-4b78-8a3c-9900e7580a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4dd163530>]}
+[0m12:29:36.380858 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:29:36.384951 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:29:36.414836 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:29:36.433225 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '55dfd87c-2803-4b78-8a3c-9900e7580a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4dd3c0200>]}
+[0m12:29:36.434615 [info ] [MainThread]: Found 2 models, 5 sources, 513 macros
+[0m12:29:36.435777 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '55dfd87c-2803-4b78-8a3c-9900e7580a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4dd4f2ae0>]}
+[0m12:29:36.442584 [info ] [MainThread]: 
+[0m12:29:36.443842 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:29:36.444994 [info ] [MainThread]: 
+[0m12:29:36.446412 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m12:29:36.448695 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_northmart_pa2'
+[0m12:29:36.524782 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m12:29:36.526101 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m12:29:36.527073 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:29:36.612436 [debug] [ThreadPool]: SQL status: OK in 0.085 seconds
+[0m12:29:36.615628 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m12:29:36.617697 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2, now create_northmart_pa2_staging)
+[0m12:29:36.619075 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "staging"
+"
+[0m12:29:36.639218 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:29:36.640587 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m12:29:36.641876 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:29:36.645174 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m12:29:36.648162 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:29:36.649103 [debug] [ThreadPool]: On create_northmart_pa2_staging: BEGIN
+[0m12:29:36.650969 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:29:36.652033 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:29:36.652945 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."staging"
+    
+[0m12:29:36.655465 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:29:36.658546 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m12:29:36.659741 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:29:36.660702 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m12:29:36.666727 [debug] [ThreadPool]: SQL status: OK in 0.005 seconds
+[0m12:29:36.667906 [debug] [ThreadPool]: On create_northmart_pa2_staging: Close
+[0m12:29:36.671359 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_staging, now list_northmart_pa2_staging)
+[0m12:29:36.683457 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:29:36.684629 [debug] [ThreadPool]: On list_northmart_pa2_staging: BEGIN
+[0m12:29:36.685419 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:29:36.687471 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:29:36.689316 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:29:36.691015 [debug] [ThreadPool]: On list_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_staging"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'staging'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:29:36.730062 [debug] [ThreadPool]: SQL status: OK in 0.037 seconds
+[0m12:29:36.732967 [debug] [ThreadPool]: On list_northmart_pa2_staging: ROLLBACK
+[0m12:29:36.734843 [debug] [ThreadPool]: On list_northmart_pa2_staging: Close
+[0m12:29:36.736458 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2_staging, now list_northmart_pa2_mart)
+[0m12:29:36.741042 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:29:36.742572 [debug] [ThreadPool]: On list_northmart_pa2_mart: BEGIN
+[0m12:29:36.743513 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:29:36.745133 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:29:36.746087 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:29:36.746963 [debug] [ThreadPool]: On list_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_mart"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'mart'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:29:36.752717 [debug] [ThreadPool]: SQL status: OK in 0.005 seconds
+[0m12:29:36.757911 [debug] [ThreadPool]: On list_northmart_pa2_mart: ROLLBACK
+[0m12:29:36.759837 [debug] [ThreadPool]: On list_northmart_pa2_mart: Close
+[0m12:29:36.764711 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '55dfd87c-2803-4b78-8a3c-9900e7580a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4dc5355e0>]}
+[0m12:29:36.765880 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:29:36.766824 [debug] [MainThread]: On master: BEGIN
+[0m12:29:36.767668 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:29:36.769884 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m12:29:36.771604 [debug] [MainThread]: On master: COMMIT
+[0m12:29:36.773216 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:29:36.774678 [debug] [MainThread]: On master: COMMIT
+[0m12:29:36.776859 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:29:36.778316 [debug] [MainThread]: On master: Close
+[0m12:29:36.784106 [debug] [Thread-1 (]: Began running node model.northmart_pa2.stg_order_items
+[0m12:29:36.786222 [info ] [Thread-1 (]: 1 of 1 START sql table model staging.stg_order_items ........................... [RUN]
+[0m12:29:36.788940 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_northmart_pa2_mart, now model.northmart_pa2.stg_order_items)
+[0m12:29:36.791154 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.stg_order_items
+[0m12:29:36.821098 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.stg_order_items"
+[0m12:29:36.823407 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.stg_order_items
+[0m12:29:36.826475 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:29:36.827614 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+select database_name, type from duckdb_databases()
+[0m12:29:36.828597 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:29:36.831249 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:29:36.834606 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:29:36.836257 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('staging')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m12:29:36.841929 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m12:29:37.011600 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.stg_order_items"
+[0m12:29:37.013273 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:29:37.014402 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: BEGIN
+[0m12:29:37.016037 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:29:37.017119 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:29:37.018362 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+    
+
+    create  table
+      "northmart_pa2"."staging"."stg_order_items__dbt_tmp"
+  
+    
+    as (
+      
+
+
+
+
+
+
+
+-- Lê exclusivamente as respostas HTTP salvas pela Task 1.
+-- Tipos explícitos de entrada evitam inferências diferentes entre lotes.
+-- A conversão para os tipos do PA1 acontece abaixo, dentro do dbt.
+with pages as (
+    select items, filename
+    from read_json(
+        '../data/raw/orders/date=2018-05-03/page-*.json',
+        format = 'unstructured',
+        columns = {
+            'items': 'STRUCT(
+                order_id VARCHAR,
+                order_item_id VARCHAR,
+                customer_id VARCHAR,
+                product_id VARCHAR,
+                seller_id VARCHAR,
+                order_status VARCHAR,
+                order_purchase_timestamp VARCHAR,
+                price VARCHAR,
+                freight_value VARCHAR
+            )[]'
+        },
+        filename = true,
+        hive_partitioning = false
+    )
+),
+items as (
+    select unnest(items) as item, filename as source_file
+    from pages
+),
+typed as (
+    select
+        nullif(trim(item.order_id), '')::varchar as order_id,
+        -- CAST de '1.5' para BIGINT arredonda: um identificador fracionário
+        -- deve permanecer inválido, e não virar outro identificador.
+        case
+            when regexp_full_match(trim(item.order_item_id), '[+-]?[0-9]+')
+            then try_cast(trim(item.order_item_id) as bigint)
+        end as order_item_id,
+        nullif(trim(item.customer_id), '')::varchar as customer_id,
+        nullif(trim(item.product_id), '')::varchar as product_id,
+        nullif(trim(item.seller_id), '')::varchar as seller_id,
+        nullif(lower(trim(item.order_status)), '')::varchar as order_status,
+        try_cast(nullif(trim(item.order_purchase_timestamp), '') as timestamp) as purchase_ts,
+        try_cast(nullif(trim(item.price), '') as double) as item_price,
+        try_cast(nullif(trim(item.freight_value), '') as double) as freight_value,
+        source_file
+    from items
+)
+select
+    order_id,
+    order_item_id,
+    customer_id,
+    product_id,
+    seller_id,
+    order_status,
+    purchase_ts,
+    cast(purchase_ts as date) as purchase_date,
+    cast(strftime(purchase_ts, '%Y%m%d') as integer) as date_sk,
+    item_price,
+    freight_value,
+    cast(item_price + freight_value as double) as gross_value,
+    -- A API não fornece shipping_limit_date. Não inventar uma data,
+    -- nem consultar os CSVs antigos para completar o lote da API.
+    cast(null as timestamp) as shipping_limit_ts,
+    cast('2018-05-03' as date) as execution_date,
+    source_file
+from typed
+-- Sem DISTINCT, filtros, preenchimento com zero ou joins que eliminem órfãos:
+-- defeitos precisam continuar visíveis aos testes da Task 3 antes do mart.
+    );
+    
+  
+[0m12:29:37.049521 [debug] [Thread-1 (]: SQL status: OK in 0.029 seconds
+[0m12:29:37.070282 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:29:37.072565 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+alter table "northmart_pa2"."staging"."stg_order_items__dbt_tmp" rename to "stg_order_items"
+[0m12:29:37.076014 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:29:37.118464 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m12:29:37.119734 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:29:37.121127 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m12:29:37.129923 [debug] [Thread-1 (]: SQL status: OK in 0.007 seconds
+[0m12:29:37.148072 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:29:37.149900 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+      drop table if exists "northmart_pa2"."staging"."stg_order_items__dbt_backup" cascade
+    
+[0m12:29:37.152746 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:29:37.162923 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: Close
+[0m12:29:37.168616 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '55dfd87c-2803-4b78-8a3c-9900e7580a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e3a6fdd0>]}
+[0m12:29:37.171863 [info ] [Thread-1 (]: 1 of 1 OK created sql table model staging.stg_order_items ...................... [[32mOK[0m in 0.38s]
+[0m12:29:37.174675 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.stg_order_items
+[0m12:29:37.178059 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:29:37.179076 [debug] [MainThread]: On master: BEGIN
+[0m12:29:37.179960 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m12:29:37.181817 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m12:29:37.183302 [debug] [MainThread]: On master: COMMIT
+[0m12:29:37.184710 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:29:37.186170 [debug] [MainThread]: On master: COMMIT
+[0m12:29:37.189160 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:29:37.191074 [debug] [MainThread]: On master: Close
+[0m12:29:37.193284 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:29:37.194752 [debug] [MainThread]: Connection 'model.northmart_pa2.stg_order_items' was properly closed.
+[0m12:29:37.196250 [info ] [MainThread]: 
+[0m12:29:37.197887 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.75 seconds (0.75s).
+[0m12:29:37.200629 [debug] [MainThread]: Command end result
+[0m12:29:37.321216 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:29:37.326689 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:29:37.330690 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:29:37.347763 [debug] [MainThread]: Wrote artifact RunExecutionResult to /home/al0i/ED/Engenharia_de_dados/dbt/target/run_results.json
+[0m12:29:37.348790 [info ] [MainThread]: 
+[0m12:29:37.350064 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:29:37.351360 [info ] [MainThread]: 
+[0m12:29:37.352703 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m12:29:37.355375 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 6.2634797, "process_in_blocks": "0", "process_kernel_time": 0.453362, "process_mem_max_rss": "184900", "process_out_blocks": "4040", "process_user_time": 9.917061}
+[0m12:29:37.357109 [debug] [MainThread]: Command `dbt run` succeeded at 12:29:37.356791 after 6.27 seconds
+[0m12:29:37.358305 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e4028740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e3a95c40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76f4e3a94d10>]}
+[0m12:29:37.359463 [debug] [MainThread]: Flushing usage events
+[0m12:29:37.365279 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:30:10.664827 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242d63df10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242dd9fa10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242c341490>]}
+
+
+============================== 12:30:10.673027 | 8efbd895-399b-46a6-a8ee-dc4db4b88ed5 ==============================
+[0m12:30:10.673027 [info ] [MainThread]: Running with dbt=1.12.6
+[0m12:30:10.675296 [debug] [MainThread]: running dbt with arguments {'invocation_command': 'dbt run --profiles-dir . --select fact_order_item --vars {"execution_date": "2018-05-03"}', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'debug': 'False', 'quiet': 'False', 'write_json': 'True', 'cache_selected_only': 'False', 'indirect_selection': 'eager', 'empty': 'False', 'hints_enabled': 'True', 'no_print': 'None', 'log_format': 'default', 'log_path': '/home/al0i/ED/Engenharia_de_dados/dbt/logs', 'static_parser': 'True', 'version_check': 'True', 'use_experimental_parser': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'fail_fast': 'False', 'profiles_dir': '.', 'printer_width': '80', 'partial_parse': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'use_colors': 'True', 'maximum_seed_size_mib': '1'}
+[0m12:30:11.363297 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '8efbd895-399b-46a6-a8ee-dc4db4b88ed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242f15d280>]}
+[0m12:30:11.556375 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '8efbd895-399b-46a6-a8ee-dc4db4b88ed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7824273412e0>]}
+[0m12:30:11.562326 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m12:30:11.760559 [debug] [MainThread]: checksum: 3ee26364374726eb62c82ef93be76e669e0b583590b79b7c2fde03727b32ac0a, vars: {'execution_date': '2018-05-03'}, profile: northmart_pa2, target: dev, version: 1.12.6
+[0m12:30:12.090914 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m12:30:12.092612 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m12:30:12.093834 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m12:30:12.124778 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '8efbd895-399b-46a6-a8ee-dc4db4b88ed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242cdbc620>]}
+[0m12:30:12.595679 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:30:12.599924 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:30:12.632919 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:30:12.654063 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '8efbd895-399b-46a6-a8ee-dc4db4b88ed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x782426ed9af0>]}
+[0m12:30:12.656104 [info ] [MainThread]: Found 2 models, 5 sources, 513 macros
+[0m12:30:12.657186 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8efbd895-399b-46a6-a8ee-dc4db4b88ed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242cdff830>]}
+[0m12:30:12.663541 [info ] [MainThread]: 
+[0m12:30:12.665249 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:30:12.666815 [info ] [MainThread]: 
+[0m12:30:12.669112 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m12:30:12.673073 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_northmart_pa2'
+[0m12:30:12.756499 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m12:30:12.758021 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m12:30:12.759095 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:30:12.831955 [debug] [ThreadPool]: SQL status: OK in 0.073 seconds
+[0m12:30:12.835105 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m12:30:12.837067 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2, now create_northmart_pa2_mart)
+[0m12:30:12.838792 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "mart"
+"
+[0m12:30:12.858378 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:30:12.859855 [debug] [ThreadPool]: On create_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_mart"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m12:30:12.860853 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:30:12.864216 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m12:30:12.869491 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:30:12.871400 [debug] [ThreadPool]: On create_northmart_pa2_mart: BEGIN
+[0m12:30:12.875603 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:30:12.877440 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:30:12.879097 [debug] [ThreadPool]: On create_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_mart"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."mart"
+    
+[0m12:30:12.881989 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:30:12.885637 [debug] [ThreadPool]: On create_northmart_pa2_mart: COMMIT
+[0m12:30:12.887368 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:30:12.889188 [debug] [ThreadPool]: On create_northmart_pa2_mart: COMMIT
+[0m12:30:12.892338 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:30:12.893966 [debug] [ThreadPool]: On create_northmart_pa2_mart: Close
+[0m12:30:12.898041 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_mart, now list_northmart_pa2_staging)
+[0m12:30:12.910141 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:30:12.911179 [debug] [ThreadPool]: On list_northmart_pa2_staging: BEGIN
+[0m12:30:12.911994 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:30:12.913641 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:30:12.914657 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:30:12.915507 [debug] [ThreadPool]: On list_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_staging"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'staging'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:30:12.949488 [debug] [ThreadPool]: SQL status: OK in 0.033 seconds
+[0m12:30:12.954014 [debug] [ThreadPool]: On list_northmart_pa2_staging: ROLLBACK
+[0m12:30:12.956791 [debug] [ThreadPool]: On list_northmart_pa2_staging: Close
+[0m12:30:12.960105 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2_staging, now list_northmart_pa2_mart)
+[0m12:30:12.965278 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:30:12.966865 [debug] [ThreadPool]: On list_northmart_pa2_mart: BEGIN
+[0m12:30:12.968400 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:30:12.971543 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m12:30:12.973418 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:30:12.975062 [debug] [ThreadPool]: On list_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_mart"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'mart'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:30:12.980737 [debug] [ThreadPool]: SQL status: OK in 0.005 seconds
+[0m12:30:12.984702 [debug] [ThreadPool]: On list_northmart_pa2_mart: ROLLBACK
+[0m12:30:12.986583 [debug] [ThreadPool]: On list_northmart_pa2_mart: Close
+[0m12:30:12.991681 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8efbd895-399b-46a6-a8ee-dc4db4b88ed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7824263e9760>]}
+[0m12:30:12.993409 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:30:12.994363 [debug] [MainThread]: On master: BEGIN
+[0m12:30:12.995215 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:30:12.996814 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m12:30:12.997778 [debug] [MainThread]: On master: COMMIT
+[0m12:30:12.998670 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:30:12.999676 [debug] [MainThread]: On master: COMMIT
+[0m12:30:13.001604 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:30:13.002637 [debug] [MainThread]: On master: Close
+[0m12:30:13.007900 [debug] [Thread-1 (]: Began running node model.northmart_pa2.fact_order_item
+[0m12:30:13.009744 [info ] [Thread-1 (]: 1 of 1 START sql incremental model mart.fact_order_item ........................ [RUN]
+[0m12:30:13.011205 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_northmart_pa2_mart, now model.northmart_pa2.fact_order_item)
+[0m12:30:13.012538 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.fact_order_item
+[0m12:30:13.042266 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.fact_order_item"
+[0m12:30:13.044138 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.fact_order_item
+[0m12:30:13.047170 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.048509 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+select database_name, type from duckdb_databases()
+[0m12:30:13.050190 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:30:13.053154 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:30:13.057058 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.058529 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('mart')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m12:30:13.063064 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:30:13.236734 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.239066 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: BEGIN
+[0m12:30:13.241956 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:30:13.244382 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.246172 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+        select case when count(*) filter (
+        where execution_date is null
+           or execution_date <> date '2018-05-03'
+    ) > 0 then error('O staging pertence a outra data. Execute o staging da data solicitada primeiro.')
+    else 0 end
+    from "northmart_pa2"."staging"."stg_order_items"
+      
+[0m12:30:13.251904 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m12:30:13.295049 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.296458 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+    
+    
+
+    create temporary table
+      "fact_order_item__dbt_tmp20261113123013216040"
+  
+    
+    as (
+      
+
+
+
+
+
+-- O dbt usa a fato existente, inclusive na primeira carga após o setup.
+-- delete+insert substitui apenas os pares presentes no lote, na mesma
+-- transação. Novos itens são inseridos; os demais dias permanecem intactos.
+-- Não usamos max(purchase_ts): o backfill também funciona fora de ordem.
+select
+    cast(d.date_sk as integer) as date_sk,
+    cast(c.customer_sk as bigint) as customer_sk,
+    cast(p.product_sk as bigint) as product_sk,
+    cast(coalesce(s.seller_sk, -1) as bigint) as seller_sk,
+    cast(os.order_status_sk as bigint) as order_status_sk,
+    i.order_id,
+    i.order_item_id,
+    i.item_price,
+    i.freight_value,
+    i.gross_value,
+    i.shipping_limit_ts,
+    i.purchase_ts
+from "northmart_pa2"."staging"."stg_order_items" i
+left join "northmart_pa2"."mart"."dim_date" d
+    on d.date_sk = i.date_sk
+left join "northmart_pa2"."mart"."dim_customer" c
+    on c.customer_id = i.customer_id
+left join "northmart_pa2"."mart"."dim_product" p
+    on p.product_id = i.product_id
+left join "northmart_pa2"."mart"."dim_seller" s
+    on s.seller_id = i.seller_id
+left join "northmart_pa2"."mart"."dim_order_status" os
+    on os.order_status = i.order_status
+where i.execution_date = date '2018-05-03'
+-- LEFT JOIN não descarta itens silenciosamente. A Task 3 deve testar as
+-- chaves naturais ANTES deste modelo (inclusive seller_id, cujo fallback
+-- -1 preserva a convenção do PA1). unique_key não é teste de unicidade.
+    );
+    
+  
+  
+[0m12:30:13.357674 [debug] [Thread-1 (]: SQL status: OK in 0.059 seconds
+[0m12:30:13.433969 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.436770 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+      select
+          column_name,
+          column_type as data_type,
+          cast(null as bigint) as character_maximum_length,
+          cast(null as bigint) as numeric_precision,
+          cast(null as bigint) as numeric_scale
+      from (describe "fact_order_item__dbt_tmp20261113123013216040")
+  
+[0m12:30:13.442888 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:30:13.463835 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.466517 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+      select
+          column_name,
+          column_type as data_type,
+          cast(null as bigint) as character_maximum_length,
+          cast(null as bigint) as numeric_precision,
+          cast(null as bigint) as numeric_scale
+      from (describe "northmart_pa2"."mart"."fact_order_item")
+  
+[0m12:30:13.471908 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:30:13.523920 [debug] [Thread-1 (]: 
+    In "northmart_pa2"."mart"."fact_order_item":
+        Schema changed: False
+        Source columns not in target: []
+        Target columns not in source: []
+        New column types: []
+  
+[0m12:30:13.527574 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.529583 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+SELECT version()
+[0m12:30:13.533378 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:30:13.586470 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.fact_order_item"
+[0m12:30:13.590097 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.592518 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+        
+            delete from "northmart_pa2"."mart"."fact_order_item" as DBT_INCREMENTAL_TARGET
+            using "fact_order_item__dbt_tmp20261113123013216040"
+            where (
+                
+                    "fact_order_item__dbt_tmp20261113123013216040".order_id = DBT_INCREMENTAL_TARGET.order_id
+                    and 
+                
+                    "fact_order_item__dbt_tmp20261113123013216040".order_item_id = DBT_INCREMENTAL_TARGET.order_item_id
+                    
+                
+                
+            );
+        
+    
+
+    insert into "northmart_pa2"."mart"."fact_order_item" ("date_sk", "customer_sk", "product_sk", "seller_sk", "order_status_sk", "order_id", "order_item_id", "item_price", "freight_value", "gross_value", "shipping_limit_ts", "purchase_ts")
+    (
+        select "date_sk", "customer_sk", "product_sk", "seller_sk", "order_status_sk", "order_id", "order_item_id", "item_price", "freight_value", "gross_value", "shipping_limit_ts", "purchase_ts"
+        from "fact_order_item__dbt_tmp20261113123013216040"
+    )
+  
+[0m12:30:13.602803 [debug] [Thread-1 (]: SQL status: OK in 0.008 seconds
+[0m12:30:13.641936 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: COMMIT
+[0m12:30:13.643335 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:30:13.644377 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: COMMIT
+[0m12:30:13.651738 [debug] [Thread-1 (]: SQL status: OK in 0.006 seconds
+[0m12:30:13.656555 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: Close
+[0m12:30:13.662294 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '8efbd895-399b-46a6-a8ee-dc4db4b88ed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242d483e30>]}
+[0m12:30:13.664052 [info ] [Thread-1 (]: 1 of 1 OK created sql incremental model mart.fact_order_item ................... [[32mOK[0m in 0.65s]
+[0m12:30:13.665622 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.fact_order_item
+[0m12:30:13.668254 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:30:13.669254 [debug] [MainThread]: On master: BEGIN
+[0m12:30:13.670162 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m12:30:13.672480 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m12:30:13.674295 [debug] [MainThread]: On master: COMMIT
+[0m12:30:13.676018 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:30:13.677612 [debug] [MainThread]: On master: COMMIT
+[0m12:30:13.680034 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:30:13.681572 [debug] [MainThread]: On master: Close
+[0m12:30:13.683499 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:30:13.684929 [debug] [MainThread]: Connection 'model.northmart_pa2.fact_order_item' was properly closed.
+[0m12:30:13.686443 [info ] [MainThread]: 
+[0m12:30:13.688078 [info ] [MainThread]: Finished running 1 incremental model in 0 hours 0 minutes and 1.02 seconds (1.02s).
+[0m12:30:13.691502 [debug] [MainThread]: Command end result
+[0m12:30:13.778964 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:30:13.783821 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:30:13.789538 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:30:13.809311 [debug] [MainThread]: Wrote artifact RunExecutionResult to /home/al0i/ED/Engenharia_de_dados/dbt/target/run_results.json
+[0m12:30:13.810336 [info ] [MainThread]: 
+[0m12:30:13.811456 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:30:13.812898 [info ] [MainThread]: 
+[0m12:30:13.814256 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m12:30:13.816318 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 3.3734207, "process_in_blocks": "0", "process_kernel_time": 0.451575, "process_mem_max_rss": "183236", "process_out_blocks": "2744", "process_user_time": 6.875531}
+[0m12:30:13.817807 [debug] [MainThread]: Command `dbt run` succeeded at 12:30:13.817477 after 3.38 seconds
+[0m12:30:13.819210 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x782426d286b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242c07ba10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78242ce7ac00>]}
+[0m12:30:13.820496 [debug] [MainThread]: Flushing usage events
+[0m12:30:13.827453 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:33:46.234426 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce7f13200>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce8dfa420>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce7371340>]}
+
+
+============================== 12:33:46.241594 | 2fc72c18-256f-4a8e-bb01-0924d7cb6cdc ==============================
+[0m12:33:46.241594 [info ] [MainThread]: Running with dbt=1.12.6
+[0m12:33:46.243054 [debug] [MainThread]: running dbt with arguments {'log_path': '/home/al0i/ED/Engenharia_de_dados/dbt/logs', 'static_parser': 'True', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'no_print': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'maximum_seed_size_mib': '1', 'introspect': 'True', 'partial_parse': 'True', 'printer_width': '80', 'empty': 'False', 'target_path': 'None', 'warn_error': 'None', 'quiet': 'False', 'log_cache_events': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_format': 'default', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'write_json': 'True', 'invocation_command': 'dbt run --profiles-dir . --select +fact_order_item --vars {"execution_date": "2018-05-03"}', 'profiles_dir': '.', 'debug': 'False', 'version_check': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m12:33:46.872170 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '2fc72c18-256f-4a8e-bb01-0924d7cb6cdc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce8216540>]}
+[0m12:33:47.054811 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '2fc72c18-256f-4a8e-bb01-0924d7cb6cdc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce7370080>]}
+[0m12:33:47.060627 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m12:33:47.220546 [debug] [MainThread]: checksum: 3ee26364374726eb62c82ef93be76e669e0b583590b79b7c2fde03727b32ac0a, vars: {'execution_date': '2018-05-03'}, profile: northmart_pa2, target: dev, version: 1.12.6
+[0m12:33:47.448963 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m12:33:47.449904 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m12:33:47.450585 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m12:33:47.471010 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '2fc72c18-256f-4a8e-bb01-0924d7cb6cdc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abcea114230>]}
+[0m12:33:47.877189 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:33:47.881441 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:33:47.912624 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:33:47.933028 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '2fc72c18-256f-4a8e-bb01-0924d7cb6cdc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce7152b10>]}
+[0m12:33:47.934228 [info ] [MainThread]: Found 2 models, 5 sources, 513 macros
+[0m12:33:47.935405 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2fc72c18-256f-4a8e-bb01-0924d7cb6cdc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce23f9670>]}
+[0m12:33:47.940917 [info ] [MainThread]: 
+[0m12:33:47.942873 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:33:47.943979 [info ] [MainThread]: 
+[0m12:33:47.945318 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m12:33:47.958304 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_northmart_pa2'
+[0m12:33:48.044796 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m12:33:48.045740 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m12:33:48.046534 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:33:48.112204 [debug] [ThreadPool]: SQL status: OK in 0.066 seconds
+[0m12:33:48.114954 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m12:33:48.117886 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m12:33:48.119151 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m12:33:48.120416 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:33:48.123330 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m12:33:48.125860 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m12:33:48.127628 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2, now create_northmart_pa2_mart)
+[0m12:33:48.128758 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "mart"
+"
+[0m12:33:48.145596 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:33:48.146464 [debug] [ThreadPool]: On create_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_mart"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m12:33:48.147189 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:33:48.149751 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:33:48.153069 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:33:48.154133 [debug] [ThreadPool]: On create_northmart_pa2_mart: BEGIN
+[0m12:33:48.155535 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:33:48.156344 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:33:48.157242 [debug] [ThreadPool]: On create_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_mart"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."mart"
+    
+[0m12:33:48.158691 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:33:48.160636 [debug] [ThreadPool]: On create_northmart_pa2_mart: COMMIT
+[0m12:33:48.161429 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:33:48.162152 [debug] [ThreadPool]: On create_northmart_pa2_mart: COMMIT
+[0m12:33:48.163261 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:33:48.163998 [debug] [ThreadPool]: On create_northmart_pa2_mart: Close
+[0m12:33:48.165332 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_mart, now create_northmart_pa2_staging)
+[0m12:33:48.166521 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "staging"
+"
+[0m12:33:48.169187 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:33:48.170055 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m12:33:48.170807 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:33:48.173720 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m12:33:48.176504 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:33:48.177347 [debug] [ThreadPool]: On create_northmart_pa2_staging: BEGIN
+[0m12:33:48.178582 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:33:48.179341 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:33:48.180080 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."staging"
+    
+[0m12:33:48.181363 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:33:48.183261 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m12:33:48.184159 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:33:48.184981 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m12:33:48.186117 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:33:48.186934 [debug] [ThreadPool]: On create_northmart_pa2_staging: Close
+[0m12:33:48.189616 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_staging, now list_northmart_pa2_mart)
+[0m12:33:48.199429 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:33:48.200236 [debug] [ThreadPool]: On list_northmart_pa2_mart: BEGIN
+[0m12:33:48.200946 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:33:48.202701 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:33:48.203543 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:33:48.204249 [debug] [ThreadPool]: On list_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_mart"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'mart'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:33:48.231233 [debug] [ThreadPool]: SQL status: OK in 0.026 seconds
+[0m12:33:48.234829 [debug] [ThreadPool]: On list_northmart_pa2_mart: ROLLBACK
+[0m12:33:48.236416 [debug] [ThreadPool]: On list_northmart_pa2_mart: Close
+[0m12:33:48.237758 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2_mart, now list_northmart_pa2_staging)
+[0m12:33:48.244805 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:33:48.245621 [debug] [ThreadPool]: On list_northmart_pa2_staging: BEGIN
+[0m12:33:48.246351 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:33:48.247755 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:33:48.248536 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:33:48.249276 [debug] [ThreadPool]: On list_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_staging"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'staging'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:33:48.254235 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m12:33:48.257549 [debug] [ThreadPool]: On list_northmart_pa2_staging: ROLLBACK
+[0m12:33:48.259074 [debug] [ThreadPool]: On list_northmart_pa2_staging: Close
+[0m12:33:48.261117 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2fc72c18-256f-4a8e-bb01-0924d7cb6cdc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce6f7d880>]}
+[0m12:33:48.262217 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:33:48.262957 [debug] [MainThread]: On master: BEGIN
+[0m12:33:48.263663 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:33:48.265139 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:33:48.265974 [debug] [MainThread]: On master: COMMIT
+[0m12:33:48.266666 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:33:48.267330 [debug] [MainThread]: On master: COMMIT
+[0m12:33:48.268580 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m12:33:48.269444 [debug] [MainThread]: On master: Close
+[0m12:33:48.273659 [debug] [Thread-1 (]: Began running node model.northmart_pa2.stg_order_items
+[0m12:33:48.274885 [info ] [Thread-1 (]: 1 of 2 START sql table model staging.stg_order_items ........................... [RUN]
+[0m12:33:48.275991 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_northmart_pa2_staging, now model.northmart_pa2.stg_order_items)
+[0m12:33:48.276885 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.stg_order_items
+[0m12:33:48.296754 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.stg_order_items"
+[0m12:33:48.298127 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.stg_order_items
+[0m12:33:48.300334 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.301275 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+select database_name, type from duckdb_databases()
+[0m12:33:48.302163 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:33:48.304887 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:33:48.308110 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.309275 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('staging')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m12:33:48.313489 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:33:48.450236 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.stg_order_items"
+[0m12:33:48.451680 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.452586 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: BEGIN
+[0m12:33:48.453948 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:33:48.454802 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.455797 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+    
+
+    create  table
+      "northmart_pa2"."staging"."stg_order_items__dbt_tmp"
+  
+    
+    as (
+      
+
+
+
+
+
+
+
+-- Lê exclusivamente as respostas HTTP salvas pela Task 1.
+-- Tipos explícitos de entrada evitam inferências diferentes entre lotes.
+-- A conversão para os tipos do PA1 acontece abaixo, dentro do dbt.
+with pages as (
+    select items, filename
+    from read_json(
+        '../data/raw/orders/date=2018-05-03/page-*.json',
+        format = 'unstructured',
+        columns = {
+            'items': 'STRUCT(
+                order_id VARCHAR,
+                order_item_id VARCHAR,
+                customer_id VARCHAR,
+                product_id VARCHAR,
+                seller_id VARCHAR,
+                order_status VARCHAR,
+                order_purchase_timestamp VARCHAR,
+                price VARCHAR,
+                freight_value VARCHAR
+            )[]'
+        },
+        filename = true,
+        hive_partitioning = false
+    )
+),
+items as (
+    select unnest(items) as item, filename as source_file
+    from pages
+),
+typed as (
+    select
+        nullif(trim(item.order_id), '')::varchar as order_id,
+        -- CAST de '1.5' para BIGINT arredonda: um identificador fracionário
+        -- deve permanecer inválido, e não virar outro identificador.
+        case
+            when regexp_full_match(trim(item.order_item_id), '[+-]?[0-9]+')
+            then try_cast(trim(item.order_item_id) as bigint)
+        end as order_item_id,
+        nullif(trim(item.customer_id), '')::varchar as customer_id,
+        nullif(trim(item.product_id), '')::varchar as product_id,
+        nullif(trim(item.seller_id), '')::varchar as seller_id,
+        nullif(lower(trim(item.order_status)), '')::varchar as order_status,
+        try_cast(nullif(trim(item.order_purchase_timestamp), '') as timestamp) as purchase_ts,
+        try_cast(nullif(trim(item.price), '') as double) as item_price,
+        try_cast(nullif(trim(item.freight_value), '') as double) as freight_value,
+        source_file
+    from items
+)
+select
+    order_id,
+    order_item_id,
+    customer_id,
+    product_id,
+    seller_id,
+    order_status,
+    purchase_ts,
+    cast(purchase_ts as date) as purchase_date,
+    cast(strftime(purchase_ts, '%Y%m%d') as integer) as date_sk,
+    item_price,
+    freight_value,
+    cast(item_price + freight_value as double) as gross_value,
+    -- A API não fornece shipping_limit_date. Não inventar uma data,
+    -- nem consultar os CSVs antigos para completar o lote da API.
+    cast(null as timestamp) as shipping_limit_ts,
+    cast('2018-05-03' as date) as execution_date,
+    source_file
+from typed
+-- Sem DISTINCT, filtros, preenchimento com zero ou joins que eliminem órfãos:
+-- defeitos precisam continuar visíveis aos testes da Task 3 antes do mart.
+    );
+    
+  
+[0m12:33:48.482637 [debug] [Thread-1 (]: SQL status: OK in 0.026 seconds
+[0m12:33:48.493031 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.493967 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+    SELECT index_name
+    FROM duckdb_indexes()
+    WHERE database_name = 'northmart_pa2'
+      AND schema_name = 'staging'
+      AND table_name = 'stg_order_items'
+  
+[0m12:33:48.496308 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:33:48.512591 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.513659 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+alter table "northmart_pa2"."staging"."stg_order_items" rename to "stg_order_items__dbt_backup"
+[0m12:33:48.515371 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:33:48.519990 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.520969 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+alter table "northmart_pa2"."staging"."stg_order_items__dbt_tmp" rename to "stg_order_items"
+[0m12:33:48.522695 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:33:48.563655 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m12:33:48.564767 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.565614 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m12:33:48.574197 [debug] [Thread-1 (]: SQL status: OK in 0.007 seconds
+[0m12:33:48.584579 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:33:48.585575 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+      drop table if exists "northmart_pa2"."staging"."stg_order_items__dbt_backup" cascade
+    
+[0m12:33:48.589261 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:33:48.594651 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: Close
+[0m12:33:48.598302 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fc72c18-256f-4a8e-bb01-0924d7cb6cdc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abcea203fe0>]}
+[0m12:33:48.599869 [info ] [Thread-1 (]: 1 of 2 OK created sql table model staging.stg_order_items ...................... [[32mOK[0m in 0.32s]
+[0m12:33:48.601322 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.stg_order_items
+[0m12:33:48.603459 [debug] [Thread-1 (]: Began running node model.northmart_pa2.fact_order_item
+[0m12:33:48.604723 [info ] [Thread-1 (]: 2 of 2 START sql incremental model mart.fact_order_item ........................ [RUN]
+[0m12:33:48.605922 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.northmart_pa2.stg_order_items, now model.northmart_pa2.fact_order_item)
+[0m12:33:48.607020 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.fact_order_item
+[0m12:33:48.620070 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.fact_order_item"
+[0m12:33:48.621631 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.fact_order_item
+[0m12:33:48.623914 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.624921 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('mart')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m12:33:48.625810 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:33:48.629151 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:33:48.729196 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.730242 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: BEGIN
+[0m12:33:48.731725 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:33:48.732678 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.733569 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+        select case when count(*) filter (
+        where execution_date is null
+           or execution_date <> date '2018-05-03'
+    ) > 0 then error('O staging pertence a outra data. Execute o staging da data solicitada primeiro.')
+    else 0 end
+    from "northmart_pa2"."staging"."stg_order_items"
+      
+[0m12:33:48.736620 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:33:48.739624 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.740593 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+    
+    
+
+    create temporary table
+      "fact_order_item__dbt_tmp20261113123348724155"
+  
+    
+    as (
+      
+
+
+
+
+
+-- O dbt usa a fato existente, inclusive na primeira carga após o setup.
+-- delete+insert substitui apenas os pares presentes no lote, na mesma
+-- transação. Novos itens são inseridos; os demais dias permanecem intactos.
+-- Não usamos max(purchase_ts): o backfill também funciona fora de ordem.
+select
+    cast(d.date_sk as integer) as date_sk,
+    cast(c.customer_sk as bigint) as customer_sk,
+    cast(p.product_sk as bigint) as product_sk,
+    cast(coalesce(s.seller_sk, -1) as bigint) as seller_sk,
+    cast(os.order_status_sk as bigint) as order_status_sk,
+    i.order_id,
+    i.order_item_id,
+    i.item_price,
+    i.freight_value,
+    i.gross_value,
+    i.shipping_limit_ts,
+    i.purchase_ts
+from "northmart_pa2"."staging"."stg_order_items" i
+left join "northmart_pa2"."mart"."dim_date" d
+    on d.date_sk = i.date_sk
+left join "northmart_pa2"."mart"."dim_customer" c
+    on c.customer_id = i.customer_id
+left join "northmart_pa2"."mart"."dim_product" p
+    on p.product_id = i.product_id
+left join "northmart_pa2"."mart"."dim_seller" s
+    on s.seller_id = i.seller_id
+left join "northmart_pa2"."mart"."dim_order_status" os
+    on os.order_status = i.order_status
+where i.execution_date = date '2018-05-03'
+-- LEFT JOIN não descarta itens silenciosamente. A Task 3 deve testar as
+-- chaves naturais ANTES deste modelo (inclusive seller_id, cujo fallback
+-- -1 preserva a convenção do PA1). unique_key não é teste de unicidade.
+    );
+    
+  
+  
+[0m12:33:48.778004 [debug] [Thread-1 (]: SQL status: OK in 0.036 seconds
+[0m12:33:48.823073 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.824984 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+      select
+          column_name,
+          column_type as data_type,
+          cast(null as bigint) as character_maximum_length,
+          cast(null as bigint) as numeric_precision,
+          cast(null as bigint) as numeric_scale
+      from (describe "fact_order_item__dbt_tmp20261113123348724155")
+  
+[0m12:33:48.829025 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:33:48.840971 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.842881 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+      select
+          column_name,
+          column_type as data_type,
+          cast(null as bigint) as character_maximum_length,
+          cast(null as bigint) as numeric_precision,
+          cast(null as bigint) as numeric_scale
+      from (describe "northmart_pa2"."mart"."fact_order_item")
+  
+[0m12:33:48.846533 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:33:48.882288 [debug] [Thread-1 (]: 
+    In "northmart_pa2"."mart"."fact_order_item":
+        Schema changed: False
+        Source columns not in target: []
+        Target columns not in source: []
+        New column types: []
+  
+[0m12:33:48.884076 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.885182 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+SELECT version()
+[0m12:33:48.887224 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:33:48.915400 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.fact_order_item"
+[0m12:33:48.916760 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.917697 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+        
+            delete from "northmart_pa2"."mart"."fact_order_item" as DBT_INCREMENTAL_TARGET
+            using "fact_order_item__dbt_tmp20261113123348724155"
+            where (
+                
+                    "fact_order_item__dbt_tmp20261113123348724155".order_id = DBT_INCREMENTAL_TARGET.order_id
+                    and 
+                
+                    "fact_order_item__dbt_tmp20261113123348724155".order_item_id = DBT_INCREMENTAL_TARGET.order_item_id
+                    
+                
+                
+            );
+        
+    
+
+    insert into "northmart_pa2"."mart"."fact_order_item" ("date_sk", "customer_sk", "product_sk", "seller_sk", "order_status_sk", "order_id", "order_item_id", "item_price", "freight_value", "gross_value", "shipping_limit_ts", "purchase_ts")
+    (
+        select "date_sk", "customer_sk", "product_sk", "seller_sk", "order_status_sk", "order_id", "order_item_id", "item_price", "freight_value", "gross_value", "shipping_limit_ts", "purchase_ts"
+        from "fact_order_item__dbt_tmp20261113123348724155"
+    )
+  
+[0m12:33:48.924643 [debug] [Thread-1 (]: SQL status: OK in 0.006 seconds
+[0m12:33:48.929932 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: COMMIT
+[0m12:33:48.930977 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:33:48.931959 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: COMMIT
+[0m12:33:48.935868 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:33:48.937775 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: Close
+[0m12:33:48.939292 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fc72c18-256f-4a8e-bb01-0924d7cb6cdc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abcd8753860>]}
+[0m12:33:48.940852 [info ] [Thread-1 (]: 2 of 2 OK created sql incremental model mart.fact_order_item ................... [[32mOK[0m in 0.33s]
+[0m12:33:48.942366 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.fact_order_item
+[0m12:33:48.945157 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:33:48.946059 [debug] [MainThread]: On master: BEGIN
+[0m12:33:48.946766 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m12:33:48.948414 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:33:48.949459 [debug] [MainThread]: On master: COMMIT
+[0m12:33:48.950257 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:33:48.950968 [debug] [MainThread]: On master: COMMIT
+[0m12:33:48.952267 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m12:33:48.953087 [debug] [MainThread]: On master: Close
+[0m12:33:48.954108 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:33:48.954876 [debug] [MainThread]: Connection 'model.northmart_pa2.fact_order_item' was properly closed.
+[0m12:33:48.955632 [info ] [MainThread]: 
+[0m12:33:48.956384 [info ] [MainThread]: Finished running 1 incremental model, 1 table model in 0 hours 0 minutes and 1.01 seconds (1.01s).
+[0m12:33:48.958065 [debug] [MainThread]: Command end result
+[0m12:33:49.030628 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:33:49.034763 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:33:49.038612 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:33:49.052974 [debug] [MainThread]: Wrote artifact RunExecutionResult to /home/al0i/ED/Engenharia_de_dados/dbt/target/run_results.json
+[0m12:33:49.053780 [info ] [MainThread]: 
+[0m12:33:49.054681 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:33:49.055469 [info ] [MainThread]: 
+[0m12:33:49.056236 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[0m12:33:49.057956 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 2.9913669, "process_in_blocks": "0", "process_kernel_time": 0.374625, "process_mem_max_rss": "188780", "process_out_blocks": "3008", "process_user_time": 5.906094}
+[0m12:33:49.059014 [debug] [MainThread]: Command `dbt run` succeeded at 12:33:49.058815 after 2.99 seconds
+[0m12:33:49.059806 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abcea0d82c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abcea339700>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7abce7f13200>]}
+[0m12:33:49.060636 [debug] [MainThread]: Flushing usage events
+[0m12:33:50.038909 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:34:40.506792 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2613f8e990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2613fb7b00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f261571eb40>]}
+
+
+============================== 12:34:40.512441 | b4cd8cc7-df22-429c-a68b-0d92aeb55a6d ==============================
+[0m12:34:40.512441 [info ] [MainThread]: Running with dbt=1.12.6
+[0m12:34:40.513848 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'debug': 'False', 'warn_error': 'None', 'no_print': 'None', 'cache_selected_only': 'False', 'static_parser': 'True', 'maximum_seed_size_mib': '1', 'partial_parse': 'True', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'write_json': 'True', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'send_anonymous_usage_stats': 'True', 'target_path': 'None', 'empty': 'False', 'hints_enabled': 'True', 'introspect': 'True', 'profiles_dir': '.', 'use_colors': 'True', 'log_format': 'default', 'printer_width': '80', 'invocation_command': 'dbt run --profiles-dir . --select +fact_order_item --vars {"execution_date": "2018-05-04"}', 'quiet': 'False', 'log_path': '/home/al0i/ED/Engenharia_de_dados/dbt/logs'}
+[0m12:34:41.054803 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2616e94e00>]}
+[0m12:34:41.200554 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2613e390d0>]}
+[0m12:34:41.204160 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m12:34:41.345973 [debug] [MainThread]: checksum: 8a80dfb528ed61935b54ea33846e03205d14808cf4b9c29f93219d95495bd0ee, vars: {'execution_date': '2018-05-04'}, profile: northmart_pa2, target: dev, version: 1.12.6
+[0m12:34:41.547176 [info ] [MainThread]: Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m12:34:41.548259 [debug] [MainThread]: previous checksum: 8a80dfb528ed61935b54ea33846e03205d14808cf4b9c29f93219d95495bd0ee, current checksum: 3ee26364374726eb62c82ef93be76e669e0b583590b79b7c2fde03727b32ac0a
+[0m12:34:41.549116 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2614b0c830>]}
+[0m12:34:44.313288 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f260e985df0>]}
+[0m12:34:44.491485 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:34:44.495230 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:34:44.518522 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:34:44.532805 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f260e8ce3f0>]}
+[0m12:34:44.533806 [info ] [MainThread]: Found 2 models, 5 sources, 513 macros
+[0m12:34:44.534587 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f260e8bbc20>]}
+[0m12:34:44.538399 [info ] [MainThread]: 
+[0m12:34:44.539246 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:34:44.540002 [info ] [MainThread]: 
+[0m12:34:44.541368 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m12:34:44.551731 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_northmart_pa2'
+[0m12:34:44.630355 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m12:34:44.631291 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m12:34:44.632099 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:34:44.699482 [debug] [ThreadPool]: SQL status: OK in 0.067 seconds
+[0m12:34:44.702283 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m12:34:44.705213 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m12:34:44.706097 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m12:34:44.706996 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:34:44.710939 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m12:34:44.714813 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m12:34:44.717271 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2, now create_northmart_pa2_mart)
+[0m12:34:44.719011 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "mart"
+"
+[0m12:34:44.738966 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:34:44.740041 [debug] [ThreadPool]: On create_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_mart"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m12:34:44.740925 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:34:44.744345 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m12:34:44.747254 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:34:44.748134 [debug] [ThreadPool]: On create_northmart_pa2_mart: BEGIN
+[0m12:34:44.749376 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:34:44.750185 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:34:44.750937 [debug] [ThreadPool]: On create_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_mart"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."mart"
+    
+[0m12:34:44.752682 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:34:44.754819 [debug] [ThreadPool]: On create_northmart_pa2_mart: COMMIT
+[0m12:34:44.755702 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:34:44.756503 [debug] [ThreadPool]: On create_northmart_pa2_mart: COMMIT
+[0m12:34:44.758135 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:34:44.759254 [debug] [ThreadPool]: On create_northmart_pa2_mart: Close
+[0m12:34:44.761073 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_mart, now create_northmart_pa2_staging)
+[0m12:34:44.762340 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "staging"
+"
+[0m12:34:44.765062 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:34:44.765923 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m12:34:44.766815 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:34:44.770203 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m12:34:44.773056 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:34:44.773947 [debug] [ThreadPool]: On create_northmart_pa2_staging: BEGIN
+[0m12:34:44.775223 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:34:44.776047 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:34:44.776797 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."staging"
+    
+[0m12:34:44.778172 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:34:44.780058 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m12:34:44.780898 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:34:44.781597 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m12:34:44.782875 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:34:44.783682 [debug] [ThreadPool]: On create_northmart_pa2_staging: Close
+[0m12:34:44.786622 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_staging, now list_northmart_pa2_mart)
+[0m12:34:44.797605 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:34:44.798583 [debug] [ThreadPool]: On list_northmart_pa2_mart: BEGIN
+[0m12:34:44.799313 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:34:44.801032 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:34:44.801933 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:34:44.802683 [debug] [ThreadPool]: On list_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_mart"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'mart'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:34:44.845335 [debug] [ThreadPool]: SQL status: OK in 0.042 seconds
+[0m12:34:44.850984 [debug] [ThreadPool]: On list_northmart_pa2_mart: ROLLBACK
+[0m12:34:44.852699 [debug] [ThreadPool]: On list_northmart_pa2_mart: Close
+[0m12:34:44.854063 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2_mart, now list_northmart_pa2_staging)
+[0m12:34:44.859703 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:34:44.860555 [debug] [ThreadPool]: On list_northmart_pa2_staging: BEGIN
+[0m12:34:44.861303 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:34:44.862861 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:34:44.863718 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:34:44.864503 [debug] [ThreadPool]: On list_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_staging"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'staging'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:34:44.869466 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m12:34:44.872820 [debug] [ThreadPool]: On list_northmart_pa2_staging: ROLLBACK
+[0m12:34:44.874156 [debug] [ThreadPool]: On list_northmart_pa2_staging: Close
+[0m12:34:44.876291 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2613c39130>]}
+[0m12:34:44.877845 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:34:44.879041 [debug] [MainThread]: On master: BEGIN
+[0m12:34:44.880151 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:34:44.882206 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m12:34:44.883411 [debug] [MainThread]: On master: COMMIT
+[0m12:34:44.884547 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:34:44.885666 [debug] [MainThread]: On master: COMMIT
+[0m12:34:44.887459 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:34:44.888663 [debug] [MainThread]: On master: Close
+[0m12:34:44.894736 [debug] [Thread-1 (]: Began running node model.northmart_pa2.stg_order_items
+[0m12:34:44.896566 [info ] [Thread-1 (]: 1 of 2 START sql table model staging.stg_order_items ........................... [RUN]
+[0m12:34:44.898226 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_northmart_pa2_staging, now model.northmart_pa2.stg_order_items)
+[0m12:34:44.899591 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.stg_order_items
+[0m12:34:44.924976 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.stg_order_items"
+[0m12:34:44.926468 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.stg_order_items
+[0m12:34:44.929095 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:44.930543 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+select database_name, type from duckdb_databases()
+[0m12:34:44.932028 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:34:44.936639 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m12:34:44.941771 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:44.943339 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('staging')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m12:34:44.947073 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:34:45.117330 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.stg_order_items"
+[0m12:34:45.118749 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:45.119613 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: BEGIN
+[0m12:34:45.121103 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:34:45.122091 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:45.123126 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+    
+
+    create  table
+      "northmart_pa2"."staging"."stg_order_items__dbt_tmp"
+  
+    
+    as (
+      
+
+
+
+
+
+
+
+-- Lê exclusivamente as respostas HTTP salvas pela Task 1.
+-- Tipos explícitos de entrada evitam inferências diferentes entre lotes.
+-- A conversão para os tipos do PA1 acontece abaixo, dentro do dbt.
+with pages as (
+    select items, filename
+    from read_json(
+        '../data/raw/orders/date=2018-05-04/page-*.json',
+        format = 'unstructured',
+        columns = {
+            'items': 'STRUCT(
+                order_id VARCHAR,
+                order_item_id VARCHAR,
+                customer_id VARCHAR,
+                product_id VARCHAR,
+                seller_id VARCHAR,
+                order_status VARCHAR,
+                order_purchase_timestamp VARCHAR,
+                price VARCHAR,
+                freight_value VARCHAR
+            )[]'
+        },
+        filename = true,
+        hive_partitioning = false
+    )
+),
+items as (
+    select unnest(items) as item, filename as source_file
+    from pages
+),
+typed as (
+    select
+        nullif(trim(item.order_id), '')::varchar as order_id,
+        -- CAST de '1.5' para BIGINT arredonda: um identificador fracionário
+        -- deve permanecer inválido, e não virar outro identificador.
+        case
+            when regexp_full_match(trim(item.order_item_id), '[+-]?[0-9]+')
+            then try_cast(trim(item.order_item_id) as bigint)
+        end as order_item_id,
+        nullif(trim(item.customer_id), '')::varchar as customer_id,
+        nullif(trim(item.product_id), '')::varchar as product_id,
+        nullif(trim(item.seller_id), '')::varchar as seller_id,
+        nullif(lower(trim(item.order_status)), '')::varchar as order_status,
+        try_cast(nullif(trim(item.order_purchase_timestamp), '') as timestamp) as purchase_ts,
+        try_cast(nullif(trim(item.price), '') as double) as item_price,
+        try_cast(nullif(trim(item.freight_value), '') as double) as freight_value,
+        source_file
+    from items
+)
+select
+    order_id,
+    order_item_id,
+    customer_id,
+    product_id,
+    seller_id,
+    order_status,
+    purchase_ts,
+    cast(purchase_ts as date) as purchase_date,
+    cast(strftime(purchase_ts, '%Y%m%d') as integer) as date_sk,
+    item_price,
+    freight_value,
+    cast(item_price + freight_value as double) as gross_value,
+    -- A API não fornece shipping_limit_date. Não inventar uma data,
+    -- nem consultar os CSVs antigos para completar o lote da API.
+    cast(null as timestamp) as shipping_limit_ts,
+    cast('2018-05-04' as date) as execution_date,
+    source_file
+from typed
+-- Sem DISTINCT, filtros, preenchimento com zero ou joins que eliminem órfãos:
+-- defeitos precisam continuar visíveis aos testes da Task 3 antes do mart.
+    );
+    
+  
+[0m12:34:45.149729 [debug] [Thread-1 (]: SQL status: OK in 0.025 seconds
+[0m12:34:45.160376 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:45.161268 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+    SELECT index_name
+    FROM duckdb_indexes()
+    WHERE database_name = 'northmart_pa2'
+      AND schema_name = 'staging'
+      AND table_name = 'stg_order_items'
+  
+[0m12:34:45.163675 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:34:45.179737 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:45.180632 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+alter table "northmart_pa2"."staging"."stg_order_items" rename to "stg_order_items__dbt_backup"
+[0m12:34:45.182278 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:34:45.186018 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:45.186840 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+alter table "northmart_pa2"."staging"."stg_order_items__dbt_tmp" rename to "stg_order_items"
+[0m12:34:45.188325 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:34:45.226112 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m12:34:45.226959 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:45.227717 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m12:34:45.233069 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m12:34:45.242961 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:34:45.244119 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+      drop table if exists "northmart_pa2"."staging"."stg_order_items__dbt_backup" cascade
+    
+[0m12:34:45.247578 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:34:45.252350 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: Close
+[0m12:34:45.255673 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f260e818cb0>]}
+[0m12:34:45.257002 [info ] [Thread-1 (]: 1 of 2 OK created sql table model staging.stg_order_items ...................... [[32mOK[0m in 0.36s]
+[0m12:34:45.258244 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.stg_order_items
+[0m12:34:45.260163 [debug] [Thread-1 (]: Began running node model.northmart_pa2.fact_order_item
+[0m12:34:45.261319 [info ] [Thread-1 (]: 2 of 2 START sql incremental model mart.fact_order_item ........................ [RUN]
+[0m12:34:45.262349 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.northmart_pa2.stg_order_items, now model.northmart_pa2.fact_order_item)
+[0m12:34:45.263214 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.fact_order_item
+[0m12:34:45.275499 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.fact_order_item"
+[0m12:34:45.276885 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.fact_order_item
+[0m12:34:45.279099 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.280119 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('mart')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m12:34:45.281116 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:34:45.285735 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m12:34:45.382956 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.384049 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: BEGIN
+[0m12:34:45.385562 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:34:45.386475 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.387330 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+        select case when count(*) filter (
+        where execution_date is null
+           or execution_date <> date '2018-05-04'
+    ) > 0 then error('O staging pertence a outra data. Execute o staging da data solicitada primeiro.')
+    else 0 end
+    from "northmart_pa2"."staging"."stg_order_items"
+      
+[0m12:34:45.390250 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:34:45.393264 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.394242 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+    
+    
+
+    create temporary table
+      "fact_order_item__dbt_tmp20261113123445380050"
+  
+    
+    as (
+      
+
+
+
+
+
+-- O dbt usa a fato existente, inclusive na primeira carga após o setup.
+-- delete+insert substitui apenas os pares presentes no lote, na mesma
+-- transação. Novos itens são inseridos; os demais dias permanecem intactos.
+-- Não usamos max(purchase_ts): o backfill também funciona fora de ordem.
+select
+    cast(d.date_sk as integer) as date_sk,
+    cast(c.customer_sk as bigint) as customer_sk,
+    cast(p.product_sk as bigint) as product_sk,
+    cast(coalesce(s.seller_sk, -1) as bigint) as seller_sk,
+    cast(os.order_status_sk as bigint) as order_status_sk,
+    i.order_id,
+    i.order_item_id,
+    i.item_price,
+    i.freight_value,
+    i.gross_value,
+    i.shipping_limit_ts,
+    i.purchase_ts
+from "northmart_pa2"."staging"."stg_order_items" i
+left join "northmart_pa2"."mart"."dim_date" d
+    on d.date_sk = i.date_sk
+left join "northmart_pa2"."mart"."dim_customer" c
+    on c.customer_id = i.customer_id
+left join "northmart_pa2"."mart"."dim_product" p
+    on p.product_id = i.product_id
+left join "northmart_pa2"."mart"."dim_seller" s
+    on s.seller_id = i.seller_id
+left join "northmart_pa2"."mart"."dim_order_status" os
+    on os.order_status = i.order_status
+where i.execution_date = date '2018-05-04'
+-- LEFT JOIN não descarta itens silenciosamente. A Task 3 deve testar as
+-- chaves naturais ANTES deste modelo (inclusive seller_id, cujo fallback
+-- -1 preserva a convenção do PA1). unique_key não é teste de unicidade.
+    );
+    
+  
+  
+[0m12:34:45.425280 [debug] [Thread-1 (]: SQL status: OK in 0.030 seconds
+[0m12:34:45.462685 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.463976 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+      select
+          column_name,
+          column_type as data_type,
+          cast(null as bigint) as character_maximum_length,
+          cast(null as bigint) as numeric_precision,
+          cast(null as bigint) as numeric_scale
+      from (describe "fact_order_item__dbt_tmp20261113123445380050")
+  
+[0m12:34:45.466927 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:34:45.476372 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.477592 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+      select
+          column_name,
+          column_type as data_type,
+          cast(null as bigint) as character_maximum_length,
+          cast(null as bigint) as numeric_precision,
+          cast(null as bigint) as numeric_scale
+      from (describe "northmart_pa2"."mart"."fact_order_item")
+  
+[0m12:34:45.480065 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:34:45.503622 [debug] [Thread-1 (]: 
+    In "northmart_pa2"."mart"."fact_order_item":
+        Schema changed: False
+        Source columns not in target: []
+        Target columns not in source: []
+        New column types: []
+  
+[0m12:34:45.504753 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.505639 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+SELECT version()
+[0m12:34:45.507243 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:34:45.530600 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.fact_order_item"
+[0m12:34:45.531882 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.532804 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+        
+            delete from "northmart_pa2"."mart"."fact_order_item" as DBT_INCREMENTAL_TARGET
+            using "fact_order_item__dbt_tmp20261113123445380050"
+            where (
+                
+                    "fact_order_item__dbt_tmp20261113123445380050".order_id = DBT_INCREMENTAL_TARGET.order_id
+                    and 
+                
+                    "fact_order_item__dbt_tmp20261113123445380050".order_item_id = DBT_INCREMENTAL_TARGET.order_item_id
+                    
+                
+                
+            );
+        
+    
+
+    insert into "northmart_pa2"."mart"."fact_order_item" ("date_sk", "customer_sk", "product_sk", "seller_sk", "order_status_sk", "order_id", "order_item_id", "item_price", "freight_value", "gross_value", "shipping_limit_ts", "purchase_ts")
+    (
+        select "date_sk", "customer_sk", "product_sk", "seller_sk", "order_status_sk", "order_id", "order_item_id", "item_price", "freight_value", "gross_value", "shipping_limit_ts", "purchase_ts"
+        from "fact_order_item__dbt_tmp20261113123445380050"
+    )
+  
+[0m12:34:45.539139 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m12:34:45.542417 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: COMMIT
+[0m12:34:45.543396 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:34:45.544251 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: COMMIT
+[0m12:34:45.547694 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:34:45.549610 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: Close
+[0m12:34:45.551089 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b4cd8cc7-df22-429c-a68b-0d92aeb55a6d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f260dc4a960>]}
+[0m12:34:45.552586 [info ] [Thread-1 (]: 2 of 2 OK created sql incremental model mart.fact_order_item ................... [[32mOK[0m in 0.29s]
+[0m12:34:45.553956 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.fact_order_item
+[0m12:34:45.556358 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:34:45.557155 [debug] [MainThread]: On master: BEGIN
+[0m12:34:45.557903 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m12:34:45.559283 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:34:45.560160 [debug] [MainThread]: On master: COMMIT
+[0m12:34:45.560959 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:34:45.561704 [debug] [MainThread]: On master: COMMIT
+[0m12:34:45.562952 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m12:34:45.563762 [debug] [MainThread]: On master: Close
+[0m12:34:45.564766 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:34:45.565475 [debug] [MainThread]: Connection 'model.northmart_pa2.fact_order_item' was properly closed.
+[0m12:34:45.566207 [info ] [MainThread]: 
+[0m12:34:45.567054 [info ] [MainThread]: Finished running 1 incremental model, 1 table model in 0 hours 0 minutes and 1.03 seconds (1.03s).
+[0m12:34:45.568875 [debug] [MainThread]: Command end result
+[0m12:34:45.648965 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:34:45.653123 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:34:45.657155 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:34:45.672532 [debug] [MainThread]: Wrote artifact RunExecutionResult to /home/al0i/ED/Engenharia_de_dados/dbt/target/run_results.json
+[0m12:34:45.673434 [info ] [MainThread]: 
+[0m12:34:45.674443 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:34:45.675319 [info ] [MainThread]: 
+[0m12:34:45.676252 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[0m12:34:45.678176 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 5.3372912, "process_in_blocks": "200", "process_kernel_time": 0.345613, "process_mem_max_rss": "194460", "process_out_blocks": "4152", "process_user_time": 8.262762}
+[0m12:34:45.679296 [debug] [MainThread]: Command `dbt run` succeeded at 12:34:45.679074 after 5.34 seconds
+[0m12:34:45.680228 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2613f8e990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2614a496d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f260e7782c0>]}
+[0m12:34:45.681159 [debug] [MainThread]: Flushing usage events
+[0m12:34:47.105089 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:35:05.278352 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290d191460>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290d86c3b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290d86e360>]}
+
+
+============================== 12:35:05.283766 | c44797de-3668-4767-a7bb-a406fc8697cc ==============================
+[0m12:35:05.283766 [info ] [MainThread]: Running with dbt=1.12.6
+[0m12:35:05.285013 [debug] [MainThread]: running dbt with arguments {'invocation_command': 'dbt run --profiles-dir . --select +fact_order_item --vars {"execution_date": "2018-05-05"}', 'warn_error': 'None', 'quiet': 'False', 'write_json': 'True', 'log_cache_events': 'False', 'version_check': 'True', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'target_path': 'None', 'profiles_dir': '.', 'hints_enabled': 'True', 'printer_width': '80', 'maximum_seed_size_mib': '1', 'use_colors': 'True', 'empty': 'False', 'debug': 'False', 'static_parser': 'True', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'introspect': 'True', 'indirect_selection': 'eager', 'send_anonymous_usage_stats': 'True', 'log_path': '/home/al0i/ED/Engenharia_de_dados/dbt/logs', 'log_format': 'default'}
+[0m12:35:05.818751 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290e04ac00>]}
+[0m12:35:05.958068 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290c4a9fd0>]}
+[0m12:35:05.961701 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m12:35:06.109814 [debug] [MainThread]: checksum: 209a92f2a0d1d016ba5d0d6c0c682680d921f6946b6a80d3da120361d4e56dab, vars: {'execution_date': '2018-05-05'}, profile: northmart_pa2, target: dev, version: 1.12.6
+[0m12:35:06.311576 [info ] [MainThread]: Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m12:35:06.312497 [debug] [MainThread]: previous checksum: 209a92f2a0d1d016ba5d0d6c0c682680d921f6946b6a80d3da120361d4e56dab, current checksum: 8a80dfb528ed61935b54ea33846e03205d14808cf4b9c29f93219d95495bd0ee
+[0m12:35:06.313354 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290d200b90>]}
+[0m12:35:08.936059 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290705c230>]}
+[0m12:35:09.107273 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:35:09.110903 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:35:09.133939 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:35:09.148983 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c2906e31670>]}
+[0m12:35:09.149928 [info ] [MainThread]: Found 2 models, 5 sources, 513 macros
+[0m12:35:09.150924 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c29071c2960>]}
+[0m12:35:09.154576 [info ] [MainThread]: 
+[0m12:35:09.155425 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:35:09.156218 [info ] [MainThread]: 
+[0m12:35:09.157433 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m12:35:09.167854 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_northmart_pa2'
+[0m12:35:09.238361 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m12:35:09.239434 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m12:35:09.240241 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:35:09.296914 [debug] [ThreadPool]: SQL status: OK in 0.057 seconds
+[0m12:35:09.299680 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m12:35:09.302561 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2"
+[0m12:35:09.303449 [debug] [ThreadPool]: On list_northmart_pa2: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"northmart_pa2"'
+    
+  
+  
+[0m12:35:09.304213 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:35:09.306704 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:35:09.309173 [debug] [ThreadPool]: On list_northmart_pa2: Close
+[0m12:35:09.310683 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2, now create_northmart_pa2_staging)
+[0m12:35:09.311764 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "staging"
+"
+[0m12:35:09.327416 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:35:09.328304 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m12:35:09.329142 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:35:09.331594 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:35:09.334139 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:35:09.334950 [debug] [ThreadPool]: On create_northmart_pa2_staging: BEGIN
+[0m12:35:09.336060 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:35:09.336792 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:35:09.337483 [debug] [ThreadPool]: On create_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_staging"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."staging"
+    
+[0m12:35:09.338883 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:35:09.340704 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m12:35:09.341484 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_staging"
+[0m12:35:09.342197 [debug] [ThreadPool]: On create_northmart_pa2_staging: COMMIT
+[0m12:35:09.343361 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:35:09.344055 [debug] [ThreadPool]: On create_northmart_pa2_staging: Close
+[0m12:35:09.345224 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_staging, now create_northmart_pa2_mart)
+[0m12:35:09.346188 [debug] [ThreadPool]: Creating schema "database: "northmart_pa2"
+schema: "mart"
+"
+[0m12:35:09.348168 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:35:09.348887 [debug] [ThreadPool]: On create_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_mart"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='northmart_pa2'
+        and type != 'duckdb'
+    
+  
+[0m12:35:09.349665 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:35:09.351867 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m12:35:09.354424 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:35:09.355224 [debug] [ThreadPool]: On create_northmart_pa2_mart: BEGIN
+[0m12:35:09.356420 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:35:09.357148 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:35:09.357821 [debug] [ThreadPool]: On create_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "create_northmart_pa2_mart"} */
+
+    
+    
+        create schema if not exists "northmart_pa2"."mart"
+    
+[0m12:35:09.358982 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:35:09.360671 [debug] [ThreadPool]: On create_northmart_pa2_mart: COMMIT
+[0m12:35:09.361421 [debug] [ThreadPool]: Using duckdb connection "create_northmart_pa2_mart"
+[0m12:35:09.362093 [debug] [ThreadPool]: On create_northmart_pa2_mart: COMMIT
+[0m12:35:09.363176 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m12:35:09.363826 [debug] [ThreadPool]: On create_northmart_pa2_mart: Close
+[0m12:35:09.366177 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_northmart_pa2_mart, now list_northmart_pa2_staging)
+[0m12:35:09.375222 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:35:09.376002 [debug] [ThreadPool]: On list_northmart_pa2_staging: BEGIN
+[0m12:35:09.376709 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:35:09.377956 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:35:09.378666 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_staging"
+[0m12:35:09.379335 [debug] [ThreadPool]: On list_northmart_pa2_staging: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_staging"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'staging'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:35:09.404125 [debug] [ThreadPool]: SQL status: OK in 0.024 seconds
+[0m12:35:09.407481 [debug] [ThreadPool]: On list_northmart_pa2_staging: ROLLBACK
+[0m12:35:09.408697 [debug] [ThreadPool]: On list_northmart_pa2_staging: Close
+[0m12:35:09.410014 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northmart_pa2_staging, now list_northmart_pa2_mart)
+[0m12:35:09.412641 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:35:09.413375 [debug] [ThreadPool]: On list_northmart_pa2_mart: BEGIN
+[0m12:35:09.414061 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:35:09.415237 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m12:35:09.415961 [debug] [ThreadPool]: Using duckdb connection "list_northmart_pa2_mart"
+[0m12:35:09.416656 [debug] [ThreadPool]: On list_northmart_pa2_mart: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "connection_name": "list_northmart_pa2_mart"} */
+select
+      'northmart_pa2' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'mart'
+    and lower(table_catalog) = 'northmart_pa2'
+  
+[0m12:35:09.421005 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m12:35:09.424336 [debug] [ThreadPool]: On list_northmart_pa2_mart: ROLLBACK
+[0m12:35:09.425513 [debug] [ThreadPool]: On list_northmart_pa2_mart: Close
+[0m12:35:09.428853 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c2906f63860>]}
+[0m12:35:09.429900 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:35:09.430664 [debug] [MainThread]: On master: BEGIN
+[0m12:35:09.431337 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:35:09.432602 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:35:09.433367 [debug] [MainThread]: On master: COMMIT
+[0m12:35:09.434103 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:35:09.434768 [debug] [MainThread]: On master: COMMIT
+[0m12:35:09.435820 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m12:35:09.436536 [debug] [MainThread]: On master: Close
+[0m12:35:09.440927 [debug] [Thread-1 (]: Began running node model.northmart_pa2.stg_order_items
+[0m12:35:09.442129 [info ] [Thread-1 (]: 1 of 2 START sql table model staging.stg_order_items ........................... [RUN]
+[0m12:35:09.443368 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_northmart_pa2_mart, now model.northmart_pa2.stg_order_items)
+[0m12:35:09.444196 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.stg_order_items
+[0m12:35:09.462085 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.stg_order_items"
+[0m12:35:09.463411 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.stg_order_items
+[0m12:35:09.466007 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.467040 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+select database_name, type from duckdb_databases()
+[0m12:35:09.468132 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:35:09.471747 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:35:09.476149 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.477350 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('staging')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m12:35:09.481043 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:35:09.610340 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.stg_order_items"
+[0m12:35:09.611851 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.612742 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: BEGIN
+[0m12:35:09.614153 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:35:09.615041 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.615951 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+    
+
+    create  table
+      "northmart_pa2"."staging"."stg_order_items__dbt_tmp"
+  
+    
+    as (
+      
+
+
+
+
+
+
+
+-- Lê exclusivamente as respostas HTTP salvas pela Task 1.
+-- Tipos explícitos de entrada evitam inferências diferentes entre lotes.
+-- A conversão para os tipos do PA1 acontece abaixo, dentro do dbt.
+with pages as (
+    select items, filename
+    from read_json(
+        '../data/raw/orders/date=2018-05-05/page-*.json',
+        format = 'unstructured',
+        columns = {
+            'items': 'STRUCT(
+                order_id VARCHAR,
+                order_item_id VARCHAR,
+                customer_id VARCHAR,
+                product_id VARCHAR,
+                seller_id VARCHAR,
+                order_status VARCHAR,
+                order_purchase_timestamp VARCHAR,
+                price VARCHAR,
+                freight_value VARCHAR
+            )[]'
+        },
+        filename = true,
+        hive_partitioning = false
+    )
+),
+items as (
+    select unnest(items) as item, filename as source_file
+    from pages
+),
+typed as (
+    select
+        nullif(trim(item.order_id), '')::varchar as order_id,
+        -- CAST de '1.5' para BIGINT arredonda: um identificador fracionário
+        -- deve permanecer inválido, e não virar outro identificador.
+        case
+            when regexp_full_match(trim(item.order_item_id), '[+-]?[0-9]+')
+            then try_cast(trim(item.order_item_id) as bigint)
+        end as order_item_id,
+        nullif(trim(item.customer_id), '')::varchar as customer_id,
+        nullif(trim(item.product_id), '')::varchar as product_id,
+        nullif(trim(item.seller_id), '')::varchar as seller_id,
+        nullif(lower(trim(item.order_status)), '')::varchar as order_status,
+        try_cast(nullif(trim(item.order_purchase_timestamp), '') as timestamp) as purchase_ts,
+        try_cast(nullif(trim(item.price), '') as double) as item_price,
+        try_cast(nullif(trim(item.freight_value), '') as double) as freight_value,
+        source_file
+    from items
+)
+select
+    order_id,
+    order_item_id,
+    customer_id,
+    product_id,
+    seller_id,
+    order_status,
+    purchase_ts,
+    cast(purchase_ts as date) as purchase_date,
+    cast(strftime(purchase_ts, '%Y%m%d') as integer) as date_sk,
+    item_price,
+    freight_value,
+    cast(item_price + freight_value as double) as gross_value,
+    -- A API não fornece shipping_limit_date. Não inventar uma data,
+    -- nem consultar os CSVs antigos para completar o lote da API.
+    cast(null as timestamp) as shipping_limit_ts,
+    cast('2018-05-05' as date) as execution_date,
+    source_file
+from typed
+-- Sem DISTINCT, filtros, preenchimento com zero ou joins que eliminem órfãos:
+-- defeitos precisam continuar visíveis aos testes da Task 3 antes do mart.
+    );
+    
+  
+[0m12:35:09.637100 [debug] [Thread-1 (]: SQL status: OK in 0.020 seconds
+[0m12:35:09.646940 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.647926 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+    SELECT index_name
+    FROM duckdb_indexes()
+    WHERE database_name = 'northmart_pa2'
+      AND schema_name = 'staging'
+      AND table_name = 'stg_order_items'
+  
+[0m12:35:09.650147 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:35:09.666154 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.667045 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+alter table "northmart_pa2"."staging"."stg_order_items" rename to "stg_order_items__dbt_backup"
+[0m12:35:09.668597 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:35:09.672682 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.673519 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+alter table "northmart_pa2"."staging"."stg_order_items__dbt_tmp" rename to "stg_order_items"
+[0m12:35:09.674970 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:35:09.712761 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m12:35:09.713681 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.714473 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: COMMIT
+[0m12:35:09.720404 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m12:35:09.730605 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.stg_order_items"
+[0m12:35:09.731714 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.stg_order_items"} */
+
+      drop table if exists "northmart_pa2"."staging"."stg_order_items__dbt_backup" cascade
+    
+[0m12:35:09.735488 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:35:09.740475 [debug] [Thread-1 (]: On model.northmart_pa2.stg_order_items: Close
+[0m12:35:09.743844 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290d86f860>]}
+[0m12:35:09.745319 [info ] [Thread-1 (]: 1 of 2 OK created sql table model staging.stg_order_items ...................... [[32mOK[0m in 0.30s]
+[0m12:35:09.746804 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.stg_order_items
+[0m12:35:09.748421 [debug] [Thread-1 (]: Began running node model.northmart_pa2.fact_order_item
+[0m12:35:09.749902 [info ] [Thread-1 (]: 2 of 2 START sql incremental model mart.fact_order_item ........................ [RUN]
+[0m12:35:09.750994 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.northmart_pa2.stg_order_items, now model.northmart_pa2.fact_order_item)
+[0m12:35:09.752295 [debug] [Thread-1 (]: Began compiling node model.northmart_pa2.fact_order_item
+[0m12:35:09.773211 [debug] [Thread-1 (]: Writing injected SQL for node "model.northmart_pa2.fact_order_item"
+[0m12:35:09.775274 [debug] [Thread-1 (]: Began executing node model.northmart_pa2.fact_order_item
+[0m12:35:09.777816 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:09.778913 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('northmart_pa2')
+                      and lower(schema_name) = lower('mart')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m12:35:09.779878 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:35:09.784199 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m12:35:09.880626 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:09.881710 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: BEGIN
+[0m12:35:09.883176 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:35:09.884095 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:09.884949 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+        select case when count(*) filter (
+        where execution_date is null
+           or execution_date <> date '2018-05-05'
+    ) > 0 then error('O staging pertence a outra data. Execute o staging da data solicitada primeiro.')
+    else 0 end
+    from "northmart_pa2"."staging"."stg_order_items"
+      
+[0m12:35:09.887925 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:35:09.890699 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:09.891647 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+    
+    
+
+    create temporary table
+      "fact_order_item__dbt_tmp20261113123509877672"
+  
+    
+    as (
+      
+
+
+
+
+
+-- O dbt usa a fato existente, inclusive na primeira carga após o setup.
+-- delete+insert substitui apenas os pares presentes no lote, na mesma
+-- transação. Novos itens são inseridos; os demais dias permanecem intactos.
+-- Não usamos max(purchase_ts): o backfill também funciona fora de ordem.
+select
+    cast(d.date_sk as integer) as date_sk,
+    cast(c.customer_sk as bigint) as customer_sk,
+    cast(p.product_sk as bigint) as product_sk,
+    cast(coalesce(s.seller_sk, -1) as bigint) as seller_sk,
+    cast(os.order_status_sk as bigint) as order_status_sk,
+    i.order_id,
+    i.order_item_id,
+    i.item_price,
+    i.freight_value,
+    i.gross_value,
+    i.shipping_limit_ts,
+    i.purchase_ts
+from "northmart_pa2"."staging"."stg_order_items" i
+left join "northmart_pa2"."mart"."dim_date" d
+    on d.date_sk = i.date_sk
+left join "northmart_pa2"."mart"."dim_customer" c
+    on c.customer_id = i.customer_id
+left join "northmart_pa2"."mart"."dim_product" p
+    on p.product_id = i.product_id
+left join "northmart_pa2"."mart"."dim_seller" s
+    on s.seller_id = i.seller_id
+left join "northmart_pa2"."mart"."dim_order_status" os
+    on os.order_status = i.order_status
+where i.execution_date = date '2018-05-05'
+-- LEFT JOIN não descarta itens silenciosamente. A Task 3 deve testar as
+-- chaves naturais ANTES deste modelo (inclusive seller_id, cujo fallback
+-- -1 preserva a convenção do PA1). unique_key não é teste de unicidade.
+    );
+    
+  
+  
+[0m12:35:09.922229 [debug] [Thread-1 (]: SQL status: OK in 0.029 seconds
+[0m12:35:09.961103 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:09.962413 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+      select
+          column_name,
+          column_type as data_type,
+          cast(null as bigint) as character_maximum_length,
+          cast(null as bigint) as numeric_precision,
+          cast(null as bigint) as numeric_scale
+      from (describe "fact_order_item__dbt_tmp20261113123509877672")
+  
+[0m12:35:09.965408 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:35:09.974922 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:09.976123 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+      select
+          column_name,
+          column_type as data_type,
+          cast(null as bigint) as character_maximum_length,
+          cast(null as bigint) as numeric_precision,
+          cast(null as bigint) as numeric_scale
+      from (describe "northmart_pa2"."mart"."fact_order_item")
+  
+[0m12:35:09.978863 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m12:35:10.002009 [debug] [Thread-1 (]: 
+    In "northmart_pa2"."mart"."fact_order_item":
+        Schema changed: False
+        Source columns not in target: []
+        Target columns not in source: []
+        New column types: []
+  
+[0m12:35:10.003121 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:10.003968 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+SELECT version()
+[0m12:35:10.005616 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m12:35:10.030270 [debug] [Thread-1 (]: Writing runtime sql for node "model.northmart_pa2.fact_order_item"
+[0m12:35:10.031585 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:10.032489 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: /* {"app": "dbt", "dbt_version": "1.12.6", "profile_name": "northmart_pa2", "target_name": "dev", "node_id": "model.northmart_pa2.fact_order_item"} */
+
+        
+            delete from "northmart_pa2"."mart"."fact_order_item" as DBT_INCREMENTAL_TARGET
+            using "fact_order_item__dbt_tmp20261113123509877672"
+            where (
+                
+                    "fact_order_item__dbt_tmp20261113123509877672".order_id = DBT_INCREMENTAL_TARGET.order_id
+                    and 
+                
+                    "fact_order_item__dbt_tmp20261113123509877672".order_item_id = DBT_INCREMENTAL_TARGET.order_item_id
+                    
+                
+                
+            );
+        
+    
+
+    insert into "northmart_pa2"."mart"."fact_order_item" ("date_sk", "customer_sk", "product_sk", "seller_sk", "order_status_sk", "order_id", "order_item_id", "item_price", "freight_value", "gross_value", "shipping_limit_ts", "purchase_ts")
+    (
+        select "date_sk", "customer_sk", "product_sk", "seller_sk", "order_status_sk", "order_id", "order_item_id", "item_price", "freight_value", "gross_value", "shipping_limit_ts", "purchase_ts"
+        from "fact_order_item__dbt_tmp20261113123509877672"
+    )
+  
+[0m12:35:10.038674 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m12:35:10.041697 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: COMMIT
+[0m12:35:10.042577 [debug] [Thread-1 (]: Using duckdb connection "model.northmart_pa2.fact_order_item"
+[0m12:35:10.043379 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: COMMIT
+[0m12:35:10.046774 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m12:35:10.048567 [debug] [Thread-1 (]: On model.northmart_pa2.fact_order_item: Close
+[0m12:35:10.050098 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c44797de-3668-4767-a7bb-a406fc8697cc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c2906282b70>]}
+[0m12:35:10.051594 [info ] [Thread-1 (]: 2 of 2 OK created sql incremental model mart.fact_order_item ................... [[32mOK[0m in 0.30s]
+[0m12:35:10.052976 [debug] [Thread-1 (]: Finished running node model.northmart_pa2.fact_order_item
+[0m12:35:10.055541 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:35:10.056362 [debug] [MainThread]: On master: BEGIN
+[0m12:35:10.057091 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m12:35:10.058347 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m12:35:10.059128 [debug] [MainThread]: On master: COMMIT
+[0m12:35:10.059845 [debug] [MainThread]: Using duckdb connection "master"
+[0m12:35:10.060600 [debug] [MainThread]: On master: COMMIT
+[0m12:35:10.061736 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m12:35:10.062478 [debug] [MainThread]: On master: Close
+[0m12:35:10.063486 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:35:10.064216 [debug] [MainThread]: Connection 'model.northmart_pa2.fact_order_item' was properly closed.
+[0m12:35:10.064990 [info ] [MainThread]: 
+[0m12:35:10.065831 [info ] [MainThread]: Finished running 1 incremental model, 1 table model in 0 hours 0 minutes and 0.91 seconds (0.91s).
+[0m12:35:10.067583 [debug] [MainThread]: Command end result
+[0m12:35:10.142775 [debug] [MainThread]: Wrote artifact WritableManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/manifest.json
+[0m12:35:10.147228 [debug] [MainThread]: Wrote artifact SemanticManifest to /home/al0i/ED/Engenharia_de_dados/dbt/target/semantic_manifest.json
+[0m12:35:10.151594 [debug] [MainThread]: Wrote artifact OsiDocument to /home/al0i/ED/Engenharia_de_dados/dbt/target/osi_document.json
+[0m12:35:10.166901 [debug] [MainThread]: Wrote artifact RunExecutionResult to /home/al0i/ED/Engenharia_de_dados/dbt/target/run_results.json
+[0m12:35:10.167869 [info ] [MainThread]: 
+[0m12:35:10.169005 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:35:10.169880 [info ] [MainThread]: 
+[0m12:35:10.170801 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[0m12:35:10.172730 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 5.0582123, "process_in_blocks": "144", "process_kernel_time": 0.354993, "process_mem_max_rss": "192612", "process_out_blocks": "4080", "process_user_time": 8.016847}
+[0m12:35:10.173865 [debug] [MainThread]: Command `dbt run` succeeded at 12:35:10.173649 after 5.06 seconds
+[0m12:35:10.174824 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c2910c761e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c290750aab0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c2906f0c2f0>]}
+[0m12:35:10.175871 [debug] [MainThread]: Flushing usage events
+[0m12:35:10.947273 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -11,3 +11,8 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
+Data_Engineering_Practical_Assignments_v1.pdf
+#target/
+#logs/
+#dbt_packages/
+#.user.yml

@@ -14,9 +14,9 @@
 
 | Layout | Path | Size (bytes) | Size (MiB) |
 | --- | --- | ---: | ---: |
-| CSV | `data/curated/fact_order_item.csv` | 14,562,762 | 13.888 |
-| Parquet (unpartitioned) | `data/curated/fact_order_item.parquet` | 7,162,651 | 6.831 |
-| Parquet (partitioned by year_month) | `data/curated/fact_order_item_partitioned/` | 7,300,034 | 6.962 |
+| CSV | `data/curated/fact_order_item.csv` | 14,562,622 | 13.888 |
+| Parquet (unpartitioned) | `data/curated/fact_order_item.parquet` | 7,172,753 | 6.840 |
+| Parquet (partitioned by year_month) | `data/curated/fact_order_item_partitioned/` | 7,299,938 | 6.962 |
 | dim_product (not in the comparison) | `data/curated/dim_product.parquet` | 1,481,038 | 1.412 |
 
 CSV / unpartitioned Parquet ratio: **2.03×** (CSV is larger).
@@ -25,9 +25,9 @@ CSV / unpartitioned Parquet ratio: **2.03×** (CSV is larger).
 
 | Query | CSV | Parquet | Partitioned Parquet |
 | --- | ---: | ---: | ---: |
-| Q1 revenue per month (full period) | 160.70 | 16.24 | 221.77 |
-| Q2 revenue + item count for 2017-11 | 154.68 | 14.34 | 248.16 |
-| Q3 top 5 categories by revenue | 216.03 | 30.14 | 251.43 |
+| Q1 revenue per month (full period) | 201.75 | 8.85 | 7.49 |
+| Q2 revenue + item count for 2017-11 | 192.12 | 6.91 | 4.57 |
+| Q3 top 5 categories by revenue | 216.33 | 21.09 | 24.32 |
 
 ## Query results (identical on all three layouts)
 

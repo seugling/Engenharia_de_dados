@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: Lote diário; validar antes de executar fact_order_item.
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+      - name: order_item_id
+        data_tests:
+          - not_null
+          - finite_minimum:
+              arguments: {minimum: 1}
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('pa1', 'dim_customer')
+                field: customer_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('pa1', 'dim_product')
+                field: product_id
+      - name: seller_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('pa1', 'dim_seller')
+                field: seller_id
+      - name: order_status
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('pa1', 'dim_order_status')
+                field: order_status
+      - name: date_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('pa1', 'dim_date')
+                field: date_sk
+      - name: purchase_ts
+        data_tests: [not_null]
+      - name: purchase_date
+        data_tests: [not_null]
+      - name: execution_date
+        data_tests: [not_null]
+      - name: item_price
+        data_tests: [not_null, finite_minimum]
+      - name: freight_value
+        data_tests: [not_null, finite_minimum]
+      - name: gross_value
+        data_tests: [not_null, finite_minimum]

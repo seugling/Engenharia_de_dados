@@ -118,3 +118,191 @@ Q2 result: revenue **1,179,143.77**, **8,665** items. Q3: health_beauty, watches
 ## PA1 — Task 5 (max. 150 words)
 
 NorthMart is better served by a lakehouse than by a warehouse or a data lake alone. Analysts already live on a lake of CSV files and suffer slow, inconsistent joins. A warehouse would give them the star schema we built, but it would hide the storage lesson: the same 112 650 fact rows occupy 13.888 MiB as CSV and 6.869 MiB as one Snappy Parquet file (2.02× smaller), and median Q1 time fell from hundreds of milliseconds on CSV to about 8–10 ms on Parquet. A lake of Hive partitions is not automatically faster: 24 month folders made Q1 slower (~16 ms) than the single Parquet file, because small-file overhead dominates at this volume. A lakehouse keeps those Parquet files, lets DuckDB run warehouse-style SQL on them, and only partitions when the files are large enough to prune.
+
+## PA2 — Task 2: staging e carga incremental
+
+Pré-requisitos: ambiente virtual ativado, base PA2 inicializada por
+[setup_pa2_database.py](src/setup_pa2_database.py) e respostas da Task 1 em
+`data/raw/orders/date=YYYY-MM-DD/page-*.json`. Não volte a executar o setup
+sobre uma base já inicializada.
+
+O modelo [stg_order_items.sql](dbt/models/staging/stg_order_items.sql) lê todas
+as páginas da data indicada e cria `staging.stg_order_items` na base PA2.
+Não consulta o feed interno da API. Os JSONs originais permanecem intactos.
+
+Execute a partir da raiz do repositório:
+
+```bash
+source .venv/bin/activate
+cd dbt
+dbt run --profiles-dir . --select stg_order_items --vars '{"execution_date": "2018-05-03"}'
+cd ..
+```
+
+Substitua a data por uma já extraída. A variável é obrigatória; uma pasta
+sem arquivos causa erro em vez de reutilizar silenciosamente outro lote.
+O staging é substituído a cada execução: repetir a data não acumula linhas,
+mas duplicados já existentes na resposta são preservados para os testes.
+Uma resposta com `items: []` produz um staging vazio com o mesmo esquema.
+Execute uma data de cada vez, inclusive no futuro DAG.
+
+Os tipos foram conferidos nas bases PA1 e PA2 e no
+[SQL de construção](sql/build_model.sql):
+
+| Colunas do staging | Tipo | Tratamento |
+| --- | --- | --- |
+| `order_id`, `customer_id`, `product_id`, `seller_id` | `VARCHAR` | Remove espaços externos; vazio vira `NULL` |
+| `order_item_id` | `BIGINT` | Converte somente representações inteiras, sem arredondar IDs fracionários |
+| `order_status` | `VARCHAR` | Remove espaços externos e converte para minúsculas |
+| `purchase_ts` | `TIMESTAMP` | Converte `order_purchase_timestamp`, sem acrescentar fuso horário |
+| `purchase_date`, `execution_date` | `DATE` | Data da compra e data do lote, respectivamente |
+| `date_sk` | `INTEGER` | Chave `YYYYMMDD`, como no PA1 |
+| `item_price`, `freight_value`, `gross_value` | `DOUBLE` | Mantém o tipo monetário do PA1; bruto = preço + frete |
+| `shipping_limit_ts` | `TIMESTAMP` | `NULL` tipado: o contrato da API não fornece esse campo |
+| `source_file` | `VARCHAR` | Arquivo de origem para rastrear problemas |
+
+`TRY_CAST` transforma valores não convertíveis em `NULL`. Não há substituição
+por zero, remoção de duplicados, descarte de negativos ou joins que escondam
+referências inválidas. Estes problemas devem bloquear a carga pelos testes
+dbt da Task 3. As chaves naturais são mantidas para testar as referências e,
+posteriormente, obter as chaves substitutas das dimensões do PA1.
+
+O staging prepara os registros. O modelo
+[fact_order_item.sql](dbt/models/marts/fact_order_item.sql) carrega
+incrementalmente `mart.fact_order_item`, obtendo as chaves substitutas das
+cinco dimensões existentes, declaradas como fontes em
+[sources.yml](dbt/models/sources.yml). As dimensões não são reconstruídas.
+
+A estratégia `delete+insert`, com chave composta `(order_id, order_item_id)`,
+substitui somente os itens presentes no lote, numa transação. Novos pares
+são inseridos e os outros registros ficam intactos. Assim, repetir uma data
+não duplica seus itens e também permite aplicar correções de valores.
+Itens ausentes de uma reextração não são removidos da fato; um lote vazio
+não altera o histórico. Não há filtro pelo maior timestamp já carregado,
+portanto datas anteriores também podem ser processadas.
+
+Para preparar, testar e carregar o lote com a barreira da Task 3, execute
+a partir da raiz, com o ambiente virtual ativado:
+
+```bash
+python src/run_quality.py --date 2018-05-03 --load-mart
+```
+
+Esse comando executa staging → testes do staging → mart e só avança se
+todos os testes passarem. Um staging não vazio de outra data também provoca
+erro antes de modificar a fato. `unique_key` configura a atualização
+incremental, mas não valida duplicados ou chaves nulas dentro do lote.
+Executar `dbt run --select +fact_order_item` diretamente ignora a barreira;
+use o comando acima para a carga validada. O futuro DAG deve manter a mesma
+ordem e interromper a execução em caso de retorno diferente de zero.
+
+Os joins preservam os itens em vez de descartar silenciosamente referências
+inexistentes; os testes de integridade devem verificar as chaves naturais
+no staging antes da carga. Para vendedores sem correspondência, mantém-se
+o membro `-1` do PA1. Os nomes, a ordem e os tipos das 12 colunas da fato
+permanecem iguais aos do PA1; `shipping_limit_ts` continua nulo porque a
+API não o fornece.
+
+A macro [generate_schema_name.sql](dbt/macros/generate_schema_name.sql) usa
+o schema explícito `mart`, em vez de gerar `staging_mart`. O modelo define
+`full_refresh: false` para preservar o histórico mesmo se a opção
+`--full-refresh` for passada; `on_schema_change: fail` sinaliza divergências
+de esquema. Cada execução usa um único lote: mantenha as execuções
+sequenciais, inclusive no futuro DAG.
+
+[profiles.yml](dbt/profiles.yml) usa `../northmart_pa2.duckdb` e o modelo usa
+`../data/raw/orders`, relativos à pasta `dbt`. Para outros caminhos, defina
+`PA2_DB_PATH` e `PA2_RAW_DIR`, preferencialmente com caminhos absolutos.
+
+Verificação automatizada, a partir da raiz:
+
+```bash
+python -m unittest discover -s tests -p 'test_pa2_staging.py' -v
+python -m unittest discover -s tests -p 'test_pa2_incremental.py' -v
+```
+
+O teste usa arquivos e uma base temporários para verificar tipos, limpeza,
+cálculo do bruto, preservação de defeitos, paginação, isolamento por data e
+reexecução. Não substitui os testes dbt de qualidade da Task 3.
+
+O [teste incremental](tests/test_pa2_incremental.py) constrói uma base
+temporária com o SQL e os arquivos locais do PA1. Verifica acúmulo de dias,
+backfill fora de ordem, correções sem duplicação, lote vazio, rejeição de
+staging de outra data, proteção contra reconstrução e preservação exata
+das dimensões e do esquema da fato.
+
+## PA2 — Task 3: testes de qualidade e evidências
+
+Implementados **26 testes dbt**, todos com severidade `error`, sem pacotes
+adicionais. Eles são executados sobre o staging antes da carga da fato:
+
+| Requisito | Implementação | Quantidade |
+| --- | --- | ---: |
+| Unicidade | Par `(order_id, order_item_id)` | 1 |
+| Campos obrigatórios | IDs, status, datas, preço, frete e valor bruto | 13 |
+| Integridade referencial | Cliente, produto, vendedor, status e data nas dimensões do PA1 | 5 |
+| Intervalo aceito | Número do item ≥ 1; preço, frete e bruto ≥ 0; todos finitos | 4 |
+| Regra de negócio | Data da compra igual à data solicitada e à data do lote | 1 |
+| Regra de negócio | Itens do mesmo pedido com o mesmo cliente, timestamp e status | 1 |
+| Consistência do cálculo | Bruto = preço + frete, tolerância de 0,000001 para `DOUBLE` | 1 |
+
+Definições em [schema.yml](dbt/models/staging/schema.yml),
+[testes SQL](dbt/tests/) e [finite_minimum.sql](dbt/macros/tests/finite_minimum.sql).
+Não há limite superior arbitrário para preços ou fretes. `NaN` e infinitos
+falham; valores não convertíveis viram nulos e falham nos testes `not_null`.
+O campo `shipping_limit_ts` não recebe `not_null`, pois não existe na API.
+Uma resposta válida sem itens pode produzir lote vazio, conforme o contrato
+da API; a ausência dos arquivos da extração é um erro de execução.
+
+A regra de cabeçalho reflete o negócio: produtos, vendedores e preços podem
+variar entre itens, mas a identidade e o instante da compra são únicos por
+pedido. Referências são testadas antes dos joins, inclusive a do vendedor,
+para que o membro desconhecido `-1` não esconda um defeito da API.
+
+### Executar e salvar resultados
+
+Com a data já extraída pela Task 1, execute na raiz:
+
+```bash
+source .venv/bin/activate
+# Prepara o staging e testa, sem alterar a fato:
+python src/run_quality.py --date 2018-05-03
+
+# Prepara, testa e carrega a fato somente se todos os testes passarem:
+python src/run_quality.py --date 2018-05-03 --load-mart
+```
+
+O [runner](src/run_quality.py) devolve código `0` no sucesso e `1` em falha de
+dados ou execução. Nenhum mart é chamado se houver falha, erro, warning ou
+seleção sem testes. Não usa `--fail-fast`: todos os testes do lote executam
+para reunir os defeitos num único relatório. Datas diferentes e reexecuções
+devem ser processadas sequencialmente; o staging é compartilhado e DuckDB
+aceita somente um escritor. O DAG Airflow continua sendo trabalho da Task 4.
+
+O único arquivo salvo é [evidence/pa2_task3/results.md](evidence/pa2_task3/results.md).
+Ele contém o resultado mais recente de cada data: aprovação/reprovação,
+quantidade de testes aprovados, estado da carga, contagens da fato antes e
+depois e detalhes apenas dos testes que falharam. Reexecutar uma data
+substitui sua linha; as outras datas são preservadas.
+
+Logs completos continuam aparecendo no terminal. Os arquivos internos do
+dbt são temporários e removidos ao terminar, sem criar pastas por execução.
+Em falha de execução, o relatório registra o erro. A mesma linha pode falhar
+em vários testes, portanto as contagens de falhas não devem ser somadas
+como registros distintos.
+
+As opções `--database`, `--raw-dir` e `--evidence-dir` permitem usar caminhos
+alternativos. Também são aceitas `PA2_DB_PATH` e `PA2_RAW_DIR`. Caminhos relativos
+dessas opções são resolvidos a partir da pasta de onde o runner é chamado.
+
+### Verificar a barreira
+
+```bash
+python -m unittest discover -s tests -p 'test_pa2_quality.py' -v
+```
+
+O [teste de integração](tests/test_pa2_quality.py) usa uma base temporária:
+carrega um lote válido, injeta duplicados, nulos, órfãos, números inválidos e
+datas/cabeçalhos inconsistentes; verifica que os testes falham, que o mart
+não é executado e que o conteúdo da fato permanece exatamente igual.
+Também verifica o registro de uma falha por ausência de arquivos raw.

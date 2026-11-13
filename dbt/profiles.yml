@@ -1,0 +1,9 @@
+northmart_pa2:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Executar os comandos dbt a partir desta pasta.
+      path: "{{ env_var('PA2_DB_PATH', '../northmart_pa2.duckdb') }}"
+      schema: staging
+      threads: 1

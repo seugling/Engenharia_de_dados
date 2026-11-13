@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: pa1
+    schema: mart
+    description: Dimensões existentes do PA1, somente para leitura no PA2.
+    tables:
+      - name: dim_date
+      - name: dim_customer
+      - name: dim_product
+      - name: dim_seller
+      - name: dim_order_status
