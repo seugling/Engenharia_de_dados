@@ -7,6 +7,13 @@ data/staging/
 .env
 .venv/
 venv/
+airflow/logs/
+airflow/simple_auth_manager_passwords.json.generated
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/*.cfg
+airflow/*.db
+airflow/standalone_admin_password.txt
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/

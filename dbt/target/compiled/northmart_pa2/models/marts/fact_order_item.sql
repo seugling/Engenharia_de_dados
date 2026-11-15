@@ -32,7 +32,7 @@ left join "northmart_pa2"."mart"."dim_seller" s
     on s.seller_id = i.seller_id
 left join "northmart_pa2"."mart"."dim_order_status" os
     on os.order_status = i.order_status
-where i.execution_date = date '2018-05-05'
+where i.execution_date = date '2018-05-08'
 -- LEFT JOIN não descarta itens silenciosamente. A Task 3 deve testar as
 -- chaves naturais ANTES deste modelo (inclusive seller_id, cujo fallback
 -- -1 preserva a convenção do PA1). unique_key não é teste de unicidade.

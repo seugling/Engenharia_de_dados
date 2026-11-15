@@ -10,7 +10,7 @@ from datetime import date as Date
 import duckdb
 from fastapi import FastAPI, HTTPException
 
-FEED = "data/source/2.parquet"
+FEED = "data/source/northmart_api_feed.parquet"
 PAGE_SIZE = 100
 
 app = FastAPI(title="NorthMart orders API")

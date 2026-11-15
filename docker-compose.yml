@@ -1,0 +1,25 @@
+services:
+  airflow:
+    build: .
+    image: northmart-airflow:pa2
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+      NORTHMART_REPO: /opt/northmart
+      NORTHMART_API_URL: http://host.docker.internal:8000/orders
+      PA2_DB_PATH: /opt/northmart/northmart_pa2.duckdb
+      PA2_RAW_DIR: /opt/northmart/data/raw/orders
+      PYTHONPATH: /opt/northmart/src
+    volumes:
+      - .:/opt/northmart
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+    ports:
+      - "8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    working_dir: /opt/northmart
+    command: airflow standalone
+    user: "0:0"

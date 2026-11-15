@@ -12,7 +12,7 @@
 with pages as (
     select items, filename
     from read_json(
-        '../data/raw/orders/date=2018-05-05/page-*.json',
+        '/mnt/c/Users/fpado/Desktop/data_eng/data/raw/orders/date=2018-05-09/page-*.json',
         format = 'unstructured',
         columns = {
             'items': 'STRUCT(
@@ -70,7 +70,7 @@ select
     -- A API não fornece shipping_limit_date. Não inventar uma data,
     -- nem consultar os CSVs antigos para completar o lote da API.
     cast(null as timestamp) as shipping_limit_ts,
-    cast('2018-05-05' as date) as execution_date,
+    cast('2018-05-09' as date) as execution_date,
     source_file
 from typed
 -- Sem DISTINCT, filtros, preenchimento com zero ou joins que eliminem órfãos:

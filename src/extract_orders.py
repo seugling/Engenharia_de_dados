@@ -1,5 +1,6 @@
 
 import argparse
+import os
 import time
 from datetime import date
 from pathlib import Path
@@ -11,7 +12,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 
 # Configurações da API
-API_URL = "http://localhost:8000/orders"
+API_URL = os.environ.get("NORTHMART_API_URL", "http://localhost:8000/orders")
 MAX_RETRIES = 4
 RETRY_DELAY = 1
 
@@ -80,7 +81,8 @@ def extract_orders(execution_date):
     # Valida o formato da data.
     date.fromisoformat(execution_date)
 
-    # Cria o diretório específico da data.
+    # Cria o diretório específico da data e remove páginas antigas,
+    # para que uma reexecução não deixe JSON de um lote anterior.
     output_dir = (
         ROOT
         / "data"
@@ -90,6 +92,8 @@ def extract_orders(execution_date):
     )
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    for stale in output_dir.glob("page-*.json"):
+        stale.unlink()
 
     total_items = 0
 

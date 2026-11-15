@@ -306,3 +306,34 @@ carrega um lote válido, injeta duplicados, nulos, órfãos, números inválidos
 datas/cabeçalhos inconsistentes; verifica que os testes falham, que o mart
 não é executado e que o conteúdo da fato permanece exatamente igual.
 Também verifica o registro de uma falha por ausência de arquivos raw.
+
+
+## PA2 — Task 4: Orquestração (Airflow)
+
+A orquestração do pipeline ELT diário é gerida pelo **Apache Airflow** através da DAG `northmart_elt`, localizada em `airflow/dags/northmart_elt.py`. 
+
+A pipeline executa as seguintes tarefas em sequência para cada dia de processamento:
+1. **Extração (`extract`)**: Recolhe os pedidos da API local e guarda na camada *raw* (`data/raw/orders/date=YYYY-MM-DD/`).
+2. **Staging (`load_staging`)**: Carrega os dados para o modelo de staging do dbt (`staging.stg_order_items`).
+3. **Barreira de Qualidade (`test_staging`)**: Executa os 26 testes de qualidade dbt sobre o staging. **Se qualquer teste falhar, a execução é interrompida imediatamente**, protegendo as tabelas finais.
+4. **Transformação e Carga Incremental (`transform_marts`)**: Atualiza incrementalmente a tabela de factos (`mart.fact_order_item`) utilizando a estratégia `delete+insert` com base nas chaves compostas.
+
+---
+
+## PA2 — Task 5: Identificação de Dados Corrompidos (Incident Handling)
+
+Para validar a robustez da barreira de qualidade do pipeline, foi executado um *backfill* cobrindo o período de 14 dias (`2018-05-01` a `2018-05-14`). 
+
+Durante a varredura automatizada, o pipeline processou com sucesso os dias anteriores até embater no dia corrompido. Os testes de qualidade do dbt dispararam erros de validação (incluindo falhas em `unique_order_item`, `not_null_customer_id` e limites numéricos), bloqueando a propagação de dados corrompidos para a camada de *mart*:
+
+- **Data do Incidente (Dia Corrompido):** `2018-05-09`
+- **Comportamento Observado:** A extração e o staging concluíram com sucesso, mas os testes de asserção do dbt detetaram violações críticas nas regras de integridade e unicidade dos dados, interrompendo a DAG e prevenindo a corrupção da tabela de factos.
+
+---
+
+## PA2 — Task 6: Desempenho e Otimização
+
+A tarefa mais lenta de todo o pipeline é a **Extração de Dados da API** (`extract`), devido à natureza sequencial das requisições HTTP por página e à latência de rede inerente à comunicação síncrona. 
+
+**Proposta de Otimização:** 
+Substituir as chamadas síncronas por extração concorrente ou assíncrona (utilizando bibliotecas como `asyncio` e `httpx`), permitindo descarregar múltiplas páginas em paralelo para a camada *raw* e reduzindo drasticamente o tempo total de execução por lote diário.
