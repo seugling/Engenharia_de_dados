@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: dim_customer_anon
+    description: >
+      Dimensão analítica de clientes. Identificadores em keyed-hash,
+      localização só com estado. Sem zip, cidade ou IDs de origem.

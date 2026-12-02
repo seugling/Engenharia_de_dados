@@ -1,0 +1,14 @@
+=== AFTER ERASURE | customer_id=690172ab319622688d3b4df42f676898 | hash=8a4d656fccf824a0230d9fa7ceb3da0a6db288b1d22cfe0d4725337557749503 ===
+raw.customers: 0
+raw.orders: 0
+raw.order_items: 0
+raw.order_payments: 0
+raw.order_reviews: 0
+staging.stg_customers: 0
+staging.stg_order_items: 0
+mart.dim_customer: 0
+mart.dim_customer_anon: 0
+mart.fact_order_item: 0
+data/raw json files mentioning target_cid: 0
+data/curated/fact_order_item.parquet total rows: 112646 | customer cols: ['customer_sk']
+data/curated/fact_order_item.csv total rows: 112646 | customer cols: ['customer_sk']

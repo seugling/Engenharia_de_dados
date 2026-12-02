@@ -58,3 +58,13 @@ models:
         data_tests: [not_null, finite_minimum]
       - name: gross_value
         data_tests: [not_null, finite_minimum]
+
+  - name: stg_customers
+    description: >
+      Clientes com identificadores em keyed-hash e localização só ao nível
+      do estado. zip e city não são selecionados.
+
+  - name: stg_order_reviews
+    description: >
+      Notas de review sem texto livre. review_comment_title e
+      review_comment_message nunca são lidos. Não existe mart de reviews.

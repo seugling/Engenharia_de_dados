@@ -10,3 +10,14 @@ sources:
       - name: dim_product
       - name: dim_seller
       - name: dim_order_status
+
+  - name: raw
+    schema: raw
+    description: >
+      Tabelas raw do PA1, usadas pelos modelos de privacidade do PA3.
+      Não reextrair CSVs daqui; o conteúdo 1:1 vem de sql/build_model.sql.
+    tables:
+      - name: customers
+      - name: orders
+      - name: seller_profiles
+      - name: order_reviews

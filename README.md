@@ -337,3 +337,89 @@ A tarefa mais lenta de todo o pipeline é a **Extração de Dados da API** (`ext
 
 **Proposta de Otimização:** 
 Substituir as chamadas síncronas por extração concorrente ou assíncrona (utilizando bibliotecas como `asyncio` e `httpx`), permitindo descarregar múltiplas páginas em paralelo para a camada *raw* e reduzindo drasticamente o tempo total de execução por lote diário.
+
+---
+
+## PA3 — Part A, Task 1: personal data inventory
+
+Full field-by-field inventory of `raw.orders`, `raw.customers`, and
+`raw.seller_profiles`:
+[`architecture/personal_data_inventory.md`](architecture/personal_data_inventory.md).
+
+Every column is classified as `identifier`, `quasi-identifier`, or
+`non-personal`. Kept fields have a purpose and a retention period (90 days
+in raw for replay, 24 months in marts for analytics). Direct contact data
+(`contact.email`, `contact.phone`) and fine-grained customer location
+(`customer_zip_code_prefix`, `customer_city`) are not kept in marts.
+
+---
+
+## PA3 — Part A, Task 2: protection in the pipeline
+
+The analytical customer mart is [`dim_customer_anon`](dbt/models/marts/dim_customer_anon.sql),
+built from [`stg_customers`](dbt/models/staging/stg_customers.sql).
+
+| Requirement | What the models do |
+| --- | --- |
+| Customer identifier | `customer_id` and `customer_unique_id` are replaced by `sha256(secret \|\| 0x1F \|\| value)` via the [`keyed_hash`](dbt/macros/keyed_hash.sql) macro. DuckDB 2.0 has `sha256()` and no `hmac()`, so the secret is a key prefix, not a hardcoded salt. |
+| Customer location | Only `customer_state` (UF) is kept. Zip prefix and city are never selected. |
+| Free text | [`stg_order_reviews`](dbt/models/staging/stg_order_reviews.sql) selects score and timestamps only. `review_comment_title` and `review_comment_message` are not in any SELECT. There is no review mart, so comments cannot reach `mart.*`. |
+
+PA2 models (`stg_order_items`, `fact_order_item`) are unchanged: the daily
+quality gate still checks the **source** `customer_id` against
+`mart.dim_customer`. Analysts must use `mart.dim_customer_anon` for
+reporting, not the PA1 dimension.
+
+### Environment variable (not in this repository)
+
+Set **`NORTHMART_HASH_KEY`** in the operating system, the shell, or a
+secrets manager. Do **not** put it in git, in `profiles.yml`, in dbt
+`vars`, or in a committed `.env`. `.env` is gitignored if you use a local
+file for convenience.
+
+```bash
+# Linux / WSL (current shell only)
+export NORTHMART_HASH_KEY='...'   # long random string from a secrets manager
+
+# Windows PowerShell (current session only)
+$env:NORTHMART_HASH_KEY = '...'
+```
+
+Then, from the repository root, with the PA2 database already built:
+
+```bash
+cd dbt
+dbt run --profiles-dir . --select stg_customers dim_customer_anon stg_order_reviews
+```
+
+The key is required only when compiling `stg_customers` /
+`dim_customer_anon`. `dbt run --select stg_order_items` does not need it.
+
+### Why the analytical output is anonymized (not identifiable or merely pseudonymous)
+
+`mart.dim_customer_anon` does not contain a direct identifier: the source
+`customer_id` / `customer_unique_id` are gone. A plain SHA-256 of those
+values would still be **pseudonymous**, because the Olist IDs are public
+and a rainbow table would recover them. The digest is **keyed**. Without
+`NORTHMART_HASH_KEY`, an analyst who only has the mart cannot invert the
+hash or match it to the raw files. The key is not stored in DuckDB and is
+not in the repository, so the analytical database itself has no mapping
+table.
+
+What remains is too weak to identify a buyer. Location is a Brazilian
+state (tens of millions of residents per typical UF), not zip + city.
+Review comments — the only free-text fields that routinely hold names and
+addresses — are not loaded into marts at all. Seller email and phone were
+already excluded from `dim_seller`.
+
+Together, that is anonymized **analytical output**: there is no reasonably
+likely means for someone who can query only `mart.dim_customer_anon` (and
+the existing fact, which stores `customer_sk` but not the source ID) to
+re-identify a customer, provided they do not also have the secret key and
+the raw layer. The raw CSVs and `mart.dim_customer` remain identifiable;
+they are operational, not the analytical product of Task 2.
+## PA3 — Part A, Task 3: customer erasure
+
+- **Target customer:** `customer_id = 690172ab319622688d3b4df42f676898` (keyed hash `8a4d656fccf824a0230d9fa7ceb3da0a6db288b1d22cfe0d4725337557749503` with `NORTHMART_HASH_KEY`).
+- **Deletion execution:** ran [`sql/erase_customer.sql`](sql/erase_customer.sql) (children first across `mart`, `staging`, and `raw` in `northmart_pa2.duckdb`) and removed the target customer's order rows (`112,649` → `112,646` rows) from `data/curated/fact_order_item.parquet` and `data/curated/fact_order_item.csv`.
+- **Evidence:** before-and-after snapshots recorded in [`evidence/pa3_task3/before_erasure.txt`](evidence/pa3_task3/before_erasure.txt) and [`evidence/pa3_task3/after_erasure.txt`](evidence/pa3_task3/after_erasure.txt).
